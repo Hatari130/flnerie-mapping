@@ -1,0 +1,103 @@
+{
+  "city": "武汉",
+  "meta": {
+    "issue": "NO.01",
+    "title_zh": "汉口漫游",
+    "title_en": "HANKOU WALK",
+    "boundary_subtitle": "江汉路 — 京汉大道 — 三阳路 — 长江",
+    "legend_core": "历史风貌街廓",
+    "scale_label": "500 M · 1:20,000",
+    "default_km": 5.7
+  },
+  "files": {
+    "pois_json": "data/hankou_amap_pois.json",
+    "walking_route_json": "data/hankou_amap_walking_route.json",
+    "editorial_html": "C3_hankou_editorial.html",
+    "output_png": "C3_hankou_risograph.png",
+    "output_pdf": "C3_hankou_risograph_A4.pdf"
+  },
+  "layout": {
+    "map_px": [1124, 975]
+  },
+  "palette": {
+    "style_id": "riso-cobalt-vermilion",
+    "paper": "#FAF7F0",
+    "primary": "#1168B8",
+    "primary_mid": "#7CB0DE",
+    "primary_tint": "#DCE9F5",
+    "accent": "#DF3B36",
+    "accent_body": "#8F2F2B"
+  },
+  "boundary": {
+    "mode": "real_roads",
+    "seed_poi": "巴公房子",
+    "include_major_water": true,
+    "bounding_roads": [
+      { "keywords": ["京汉大道"], "extend_m": 450 },
+      { "keywords": ["1号线"], "source": "railways", "extend_m": 450 },
+      { "keywords": ["江汉路"], "extend_m": 420 },
+      { "keywords": ["三阳路"], "extend_m": 480 }
+    ]
+  },
+  "map": {
+    "utm_epsg": "EPSG:32650",
+    "center_wgs84": [114.2930, 30.5882],
+    "span_y_m": 3350.0,
+    "scalebar_m": 500,
+    "highlight_rails": ["1号线"],
+    "ferry": {
+      "from_wgs84": [114.2925, 30.5780],
+      "to_wgs84": [114.3028, 30.5748],
+      "label": "武汉关轮渡 1.5元\n↘ 往武昌中华路"
+    },
+    "water_title": {
+      "zh": "长   江",
+      "en": "YANGTZE RIVER",
+      "lon": 114.3062,
+      "lat": 30.5844,
+      "rot": 48
+    },
+    "surrounding_labels": [
+      { "text": "解 放 大 道", "lon": 114.2808, "lat": 30.5936, "rot": 46 },
+      { "text": "京 汉 大 道 · 轻轨1号线", "lon": 114.2850, "lat": 30.5906, "rot": 46 },
+      { "text": "民 生 路", "lon": 114.2848, "lat": 30.5772, "rot": -38 },
+      { "text": "民 权 路", "lon": 114.2836, "lat": 30.5738, "rot": -32 },
+      { "text": "黄 石 路", "lon": 114.2852, "lat": 30.5882, "rot": -38 },
+      { "text": "大 智 路", "lon": 114.2896, "lat": 30.5924, "rot": -42 },
+      { "text": "车 站 路", "lon": 114.2932, "lat": 30.5938, "rot": -42 },
+      { "text": "一 元 路", "lon": 114.2986, "lat": 30.5955, "rot": -42 },
+      { "text": "三 阳 路", "lon": 114.2998, "lat": 30.5988, "rot": -42 }
+    ],
+    "focal_labels": [
+      { "text": "中 山 大 道", "lon": 114.2890, "lat": 30.5886, "rot": 46 },
+      { "text": "胜 利 街", "lon": 114.2966, "lat": 30.5938, "rot": 48 },
+      { "text": "沿 江 大 道", "lon": 114.2946, "lat": 30.5838, "rot": 52 },
+      { "text": "江 汉 路", "lon": 114.2884, "lat": 30.5808, "rot": -40 },
+      { "text": "南 京 路", "lon": 114.2888, "lat": 30.5858, "rot": -40 },
+      { "text": "黎 黄 陂 路", "lon": 114.2922, "lat": 30.5914, "rot": -40 }
+    ],
+    "corner_pointers": [
+      { "corner": "tl", "text": "↖ 往汉口站 · 中山公园" },
+      { "corner": "tr", "text": "↗ 往长江二桥 · 江滩二期" },
+      { "corner": "bl", "text": "↙ 往龙王庙 · 南岸嘴" }
+    ]
+  },
+  "metros": [
+    { "amap_query": "循礼门地铁站", "label": "循礼门站 1/2", "dx": -70, "dy": 75, "ha": "right", "va": "bottom" },
+    { "amap_query": "大智路地铁站", "label": "大智路站 1/6", "dx": -70, "dy": 68, "ha": "right", "va": "bottom" },
+    { "amap_query": "三阳路地铁站", "label": "三阳路站 1/7", "dx": -82, "dy": -18, "ha": "right", "va": "top" },
+    { "amap_query": "江汉路地铁站", "label": "江汉路站 2/6", "dx": -75, "dy": -28, "ha": "right", "va": "top" }
+  ],
+  "stops": [
+    { "amap_query": "江汉关博物馆", "name": "江汉关博物馆", "address": "沿江大道 129 号", "note": "百年钟楼整点报时，老租界与华界起点" },
+    { "amap_query": "江汉路步行街", "name": "江汉路步行街", "address": "江汉路 · 中山大道", "note": "近代银行大厦与老百货转角街廓" },
+    { "amap_query": "保元里", "name": "保元里", "address": "泰安里 9 号", "note": "1912 年红砖里份，看砖雕门额与天井" },
+    { "amap_query": "咸安坊", "name": "咸安坊", "address": "鄱阳街 21 号", "note": "民国灰砖拱券里份与冬日巷口光影" },
+    { "amap_query": "巴公房子", "name": "巴公房子", "address": "洞庭街 73 号", "note": "1910 年俄商茶商公寓，三角形锐角地标" },
+    { "amap_query": "宋庆龄汉口旧居", "name": "宋庆龄旧居", "address": "沿江大道 162 号", "note": "推门即见江堤防洪墙，空间骤然敞向大江" },
+    { "amap_query": "黎黄陂路", "name": "黎黄陂路", "address": "黎黄陂路", "note": "法俄租界旧轴线，留意墙脚残存界碑" },
+    { "amap_query": "同兴里", "name": "同兴里", "address": "胜利街 148 号", "note": "老理发店、独立咖啡与晾衣杆并置老巷" },
+    { "amap_query": "坤厚里", "name": "坤厚里", "address": "一元路 6 号", "note": "清末民初石库门里份院落群" },
+    { "amap_query": "粤汉码头", "name": "粤汉码头", "address": "粤汉码头 63 号", "note": "走出防洪闸口，吹冬日江风望武昌对岸" }
+  ]
+}

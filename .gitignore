@@ -1,0 +1,24 @@
+# Local secrets & configs
+config.local.json
+.env
+*.key
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Intermediate / large raw GIS dumps (keep curated work JSONs & final outputs!)
+**/_*_raw.png
+**/_*_pure_map.png
+**/_*_route_meta.json
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.tif
+*.overpass.json

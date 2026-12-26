@@ -1,0 +1,6 @@
+{
+  "amap": {
+    "api_key": "YOUR_AMAP_WEB_API_KEY",
+    "timeout": 12
+  }
+}
