@@ -4,7 +4,7 @@
 
 ## 卷首图
 
-[![汉口街区、江岸与渡轮](cover.svg)](cover.svg)
+[![汉口街区、江岸与渡轮](https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/cover.svg?v=40bf5660a5b5)](cover.svg)
 
 卷首图节选自[汉口插画版](../works/01-walking/hankou-illustrated/README.md)，街巷与岸线来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，步行规划来自高德地图。为适应横幅进行了取景和装饰性处理。标题已转曲。
 
@@ -14,7 +14,7 @@
 
 [20 个街区图标](../skills/illustrated-walk-map/assets/icons.svg)　·　[8 个江南图标](../skills/illustrated-walk-map/assets/jiangnan.svg)
 
-<a href="../skills/illustrated-walk-map/assets/icons.svg"><img width="48%" valign="top" src="../skills/illustrated-walk-map/assets/icons.svg" alt="街区图标图册"></a>
-<a href="../skills/illustrated-walk-map/assets/jiangnan.svg"><img width="48%" valign="top" src="../skills/illustrated-walk-map/assets/jiangnan.svg" alt="江南图标图册"></a>
+<a href="../skills/illustrated-walk-map/assets/icons.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/icons.svg?v=e56d5c344c88" alt="街区图标图册"></a>
+<a href="../skills/illustrated-walk-map/assets/jiangnan.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/jiangnan.svg?v=e1ca48261064" alt="江南图标图册"></a>
 
 [画廊缩略图](gallery/)按已发布的 PDF 生成。需要印刷时请在[作品总目](../works/README.md)下载原件。

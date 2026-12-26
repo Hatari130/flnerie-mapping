@@ -9,7 +9,7 @@
 [单页矢量 PDF](outputs/hankou_schematic_guide_v5_A4.pdf) · [可编辑 SVG](outputs/hankou_schematic_guide_v5_editable.svg) · [转曲 SVG](outputs/hankou_schematic_guide_v5.svg) · [300 DPI 高清 PNG](outputs/hankou_schematic_guide_v5.png) · [离线交互图](outputs/hankou_schematic_guide_v5.html) · [点位和路线 GeoJSON](outputs/hankou_schematic_guide_v5.geojson)
 
 <p align="center">
-  <a href="outputs/hankou_schematic_guide_v5.png"><img src="../../../assets/gallery/02-hankou-illustrated.png" width="600" alt="汉口漫游 V5，沿江街区、十处地标和长江"></a>
+  <a href="outputs/hankou_schematic_guide_v5.png"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c" width="600" alt="汉口漫游 V5，沿江街区、十处地标和长江"></a>
 </p>
 
 [高清预览](outputs/hankou_schematic_guide_v5_preview.png)　·　[上一期 · 汉口孔版](../hankou-risograph/README.md)　·　[下一期 · 夫子庙](../nanjing-fuzimiao/README.md)

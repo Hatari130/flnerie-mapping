@@ -1,11 +1,13 @@
 """Build the GitHub gallery and its indexes from works/catalog.json. Run from any folder."""
 
 import argparse
+import hashlib
 import json
 import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKS = ROOT / "works"
@@ -13,6 +15,33 @@ START = "<!-- selection:start -->"
 END = "<!-- selection:end -->"
 LABELS = {"pdf": "PDF", "png": "PNG", "svg": "SVG", "html": "HTML", "geojson": "GeoJSON"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+
+
+CDN = "https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/"
+# Only inline image sources. Ordinary links and original-file downloads stay on GitHub.
+EMBED = re.compile(r'(?P<prefix><img\b[^>\n]*?\bsrc="|!\[[^\]\n]*\]\()(?P<url>[^"\s)]+)')
+
+
+def display_images(page, body):
+    """Serve repository artwork through GitHub's image proxy with a content-specific URL."""
+
+    def replace(match):
+        ref = match["url"]
+        if ref.startswith(CDN):
+            base, ref = ROOT, ref[len(CDN) :]
+        elif urlsplit(ref).scheme or ref.startswith(("//", "#")):
+            return match[0]
+        else:
+            base = page.parent
+        image = (base / unquote(urlsplit(ref).path)).resolve()
+        relative = image.relative_to(ROOT).as_posix()
+        data = image.read_bytes()
+        if image.suffix.lower() == ".svg":
+            data = data.replace(b"\r\n", b"\n")
+        version = hashlib.sha256(data).hexdigest()[:12]
+        return f"{match['prefix']}{CDN}{quote(relative)}?v={version}"
+
+    return EMBED.sub(replace, body)
 
 
 def require(ok, message):
@@ -216,6 +245,17 @@ def pages(data):
             yield WORKS / s["id"] / "README.md", series_page(s, groups[s["id"]])
 
 
+def published_pages(data):
+    for path, content in pages(data):
+        yield path, display_images(path, content)
+
+    # In hand-written pages only image URLs change. Keep captions, links and body text intact.
+    sources = [ROOT / "assets/README.md", ROOT / "shared/README.md"]
+    sources.extend(WORKS / key(w) / "README.md" for w in data["works"])
+    for path in sources:
+        yield path, display_images(path, path.read_text(encoding="utf-8"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -236,14 +276,14 @@ def main():
         if not args.check and (args.previews or not (ROOT / thumbnail(w)).is_file()):
             render_preview(w)
         require((ROOT / thumbnail(w)).is_file(), f"Missing preview: {thumbnail(w)}")
-    for p, body in pages(data):
+    for p, body in published_pages(data):
         wanted = body.rstrip() + "\n"
         if args.check:
             require(
                 p.is_file() and p.read_text(encoding="utf-8") == wanted,
                 f"Stale gallery: {p.relative_to(ROOT)}",
             )
-        else:
+        elif not p.is_file() or p.read_text(encoding="utf-8") != wanted:
             p.write_text(wanted, encoding="utf-8", newline="\n")
     print(f"{len(data['series'])} series, {len(data['works'])} works, {len(data['featured'])} featured")
 

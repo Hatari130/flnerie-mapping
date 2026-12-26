@@ -7,7 +7,7 @@
 [印刷 PDF](outputs/walk_A4.pdf)　·　[可编辑 SVG](outputs/walk.svg)　·　[300 DPI PNG](outputs/walk.png)　·　[离线 HTML](outputs/walk.html)　·　[点位 GeoJSON](outputs/walk.geojson)
 
 <p align="center">
-  <a href="outputs/walk.png"><img src="../../../assets/gallery/03-nanjing-fuzimiao.png" width="600" alt="秦淮河两岸的三座桥、夫子庙和乌衣巷"></a>
+  <a href="outputs/walk.png"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-nanjing-fuzimiao.png?v=0b5aa07b2179" width="600" alt="秦淮河两岸的三座桥、夫子庙和乌衣巷"></a>
 </p>
 
 [高清预览](outputs/preview.png)　·　[同款插画技能](../../../skills/illustrated-walk-map/SKILL.md)　·　[上一期 · 汉口插画](../hankou-illustrated/README.md)
@@ -20,7 +20,7 @@
 
 ## 贡院街的两端
 
-[![环岛与平江府路交点](outputs/gongyuan-junctions.png)](outputs/gongyuan-junctions.png)
+[![环岛与平江府路交点](https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/works/01-walking/nanjing-fuzimiao/outputs/gongyuan-junctions.png?v=3761940b5707)](outputs/gongyuan-junctions.png)
 
 西端的[环岛](https://www.openstreetmap.org/way/1347744449)旁保留[步道](https://www.openstreetmap.org/way/1523561700)、[支路](https://www.openstreetmap.org/way/1523561701)和[过街段](https://www.openstreetmap.org/way/1523561709)。东端将[贡院街](https://www.openstreetmap.org/way/585539415)与平江府路的交点完整收入图框。水面绘制时合并了相邻的面，保留原始水岸。
 

@@ -7,7 +7,7 @@
 [印刷 PDF](outputs/C3_hankou_risograph_A4.pdf)　·　[300 DPI PNG](outputs/C3_hankou_risograph.png)　·　[预览图](outputs/C3_hankou_risograph_preview.jpg)　·　[双色孔版技能](../../../skills/risograph-walk-map/SKILL.md)
 
 <p align="center">
-  <a href="outputs/C3_hankou_risograph.png"><img src="../../../assets/gallery/01-hankou-risograph.png" alt="汉口历史街区的钴蓝街廓与朱红步行路线" width="600"></a>
+  <a href="outputs/C3_hankou_risograph.png"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/01-hankou-risograph.png?v=47eeda13e705" alt="汉口历史街区的钴蓝街廓与朱红步行路线" width="600"></a>
 </p>
 
 ## 怎么读这张图

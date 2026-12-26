@@ -6,7 +6,7 @@
 
 ## [01　汉口漫游 · 双色孔版](hankou-risograph/README.md)
 
-<a href="hankou-risograph/README.md"><img src="../../assets/gallery/01-hankou-risograph.png" width="320" alt="01　汉口漫游 · 双色孔版"></a>
+<a href="hankou-risograph/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/01-hankou-risograph.png?v=47eeda13e705" width="320" alt="01　汉口漫游 · 双色孔版"></a>
 
 **武汉 · 汉口**　街区　/　A4　/　约 1∶20,000
 
@@ -16,7 +16,7 @@
 
 ## [02　汉口漫游 · 街区插画](hankou-illustrated/README.md)
 
-<a href="hankou-illustrated/README.md"><img src="../../assets/gallery/02-hankou-illustrated.png" width="320" alt="02　汉口漫游 · 街区插画"></a>
+<a href="hankou-illustrated/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c" width="320" alt="02　汉口漫游 · 街区插画"></a>
 
 **武汉 · 汉口**　街区　/　A4　/　1∶12,000
 
@@ -26,7 +26,7 @@
 
 ## [03　夫子庙漫游 · 街区插画](nanjing-fuzimiao/README.md)
 
-<a href="nanjing-fuzimiao/README.md"><img src="../../assets/gallery/03-nanjing-fuzimiao.png" width="320" alt="03　夫子庙漫游 · 街区插画"></a>
+<a href="nanjing-fuzimiao/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-nanjing-fuzimiao.png?v=0b5aa07b2179" width="320" alt="03　夫子庙漫游 · 街区插画"></a>
 
 **南京 · 夫子庙**　河岸　/　A4　/　1∶3,000
 

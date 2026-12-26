@@ -4,7 +4,7 @@
 
 ## 两套地图用色
 
-[![孔版与插画两组色卡](palettes/inks.svg)](palettes/maps.json)
+[![孔版与插画两组色卡](https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/shared/palettes/inks.svg?v=efcf869e90a9)](palettes/maps.json)
 
 **01　双色孔版**　暖白纸上，钴蓝由浅到深分出周边、道路与核心街廓。朱红用在路线、站号和标题。最后一格深红用在小字。
 

@@ -29,13 +29,37 @@ class CollectionTests(unittest.TestCase):
 
     def test_catalog_matches_pages_and_directories(self):
         catalog.check(self.data)
-        for path, page in catalog.pages(self.data):
+        for path, page in catalog.published_pages(self.data):
             self.assertEqual(path.read_text(encoding="utf-8"), page.rstrip() + "\n", str(path))
         actual = {p.parent for p in (ROOT / "works").glob("[0-9][0-9]-*/*/README.md")}
         expected = {ROOT / "works" / catalog.key(w) for w in self.data["works"]}
         self.assertEqual(actual, expected)
         for work in self.data["works"]:
             self.assertTrue((ROOT / catalog.thumbnail(work)).is_file())
+
+    def test_cdn_images_are_local_content_versioned_and_repeatable(self):
+        for path, page in catalog.published_pages(self.data):
+            with self.subTest(page=path.relative_to(ROOT)):
+                self.assertEqual(page, catalog.display_images(path, page))
+                for embed in catalog.EMBED.finditer(page):
+                    url = embed["url"]
+                    if url.startswith(catalog.CDN):
+                        self.assertRegex(url, r"\?v=[a-f0-9]{12}$")
+                        local = ROOT / unquote(url[len(catalog.CDN) :].split("?")[0])
+                        self.assertTrue(local.is_file())
+        home = (ROOT / "README.md").read_text(encoding="utf-8")
+        images = [m["url"] for m in catalog.EMBED.finditer(home)]
+        self.assertEqual(len(images), 1 + len(self.data["featured"]))
+        self.assertTrue(all(url.startswith(catalog.CDN) for url in images))
+
+    def test_cdn_refresh_preserves_original_links_and_external_images(self):
+        page = ROOT / "assets/README.md"
+        original = '[![封面](cover.svg)](cover.svg) <img src="https://example.org/image.png">'
+        result = catalog.display_images(page, original)
+        self.assertIn(catalog.CDN + "assets/cover.svg?v=", result)
+        self.assertIn('](cover.svg) <img src="https://example.org/image.png">', result)
+        with self.assertRaises(ValueError):
+            catalog.display_images(page, '<img src="../../outside.svg">')
 
     def test_unknown_group_bad_path_and_duplicate_issues(self):
         for key, bad in (
