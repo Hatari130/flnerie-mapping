@@ -180,25 +180,22 @@ assert max(abs(x-y) for x,y in zip(point,gps)) < 1e-8
                 with (path / w["files"]["png"]).open("rb") as f:
                     self.assertEqual(sorted(struct.unpack(">II", f.read(24)[16:])), [2480, 3508])
 
-    def test_nanjing_keeps_both_junctions_and_omits_missing_walk(self):
-        folder = ROOT / "works/01-walking/nanjing-fuzimiao"
-        report = read(folder / "outputs/qa.json")
-        self.assertEqual(report["street_end_checks"], [])
-        self.assertEqual(report["stop_count"], 8)
-        self.assertEqual(report["leg_count"], 0)
-        self.assertIsNone(report["walking_m"])
-        self.assertAlmostEqual(report["print"]["bar_mm"], 100 / 3, places=3)
-        streets = {
-            f["properties"]["source_id"]: f["geometry"]["coordinates"]
-            for f in read(folder / "map.geojson")["features"]
-            if f["properties"]["kind"] == "street"
-        }
-        self.assertTrue(
-            {"way/1347744449", "way/1523561700", "way/1523561701", "way/1523561709"} <= streets.keys()
+    def test_two_featured_maps_keep_preview_and_pdf_order(self):
+        example = deepcopy(self.data)
+        pair = [w for w in example["works"] if "pdf" in w["files"]][:2]
+        self.assertEqual(len(pair), 2)
+        pair.reverse()
+        example["featured"] = [w["issue"] for w in pair]
+        selection = catalog.selection(example)
+        self.assertEqual(selection.count('width="48%"'), 2)
+        self.assertEqual(
+            [m["url"] for m in catalog.EMBED.finditer(selection)], [catalog.thumbnail(w) for w in pair]
         )
-        self.assertNotIn("way/1523561707", streets)
-        junction = streets["way/585539415"][0]
-        self.assertIn(junction, streets["way/61969148"] + streets["way/148674320"])
+        self.assertEqual(
+            re.findall(r'href="([^"]+)"', selection),
+            [f"works/{catalog.key(w)}/README.md" for w in pair]
+            + [f"works/{catalog.key(w)}/outputs/{w['files']['pdf']}" for w in pair],
+        )
 
 
 if __name__ == "__main__":

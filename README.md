@@ -8,17 +8,16 @@
 
 ## 本辑选图　<sub>Selected maps</sub>
 
-从武汉江汉关到粤汉码头，同一条路画了两遍。第三张把南京夫子庙的三座桥收在同一页。
+从江汉关到粤汉码头，同一条路，两种画法。左图用双色孔版勾出汉口的街廓，右图用插画标出沿途的老建筑。
 
 <!-- selection:start -->
 
 <p align="center">
-  <a href="works/01-walking/hankou-risograph/README.md"><img width="32%" alt="01 武汉 · 汉口漫游 · 双色孔版 · 约 1∶20,000" title="01 武汉 · 汉口漫游 · 双色孔版 · 约 1∶20,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/01-hankou-risograph.png?v=47eeda13e705"></a>
-  <a href="works/01-walking/hankou-illustrated/README.md"><img width="32%" alt="02 武汉 · 汉口漫游 · 街区插画 · 1∶12,000" title="02 武汉 · 汉口漫游 · 街区插画 · 1∶12,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c"></a>
-  <a href="works/01-walking/nanjing-fuzimiao/README.md"><img width="32%" alt="03 南京 · 夫子庙漫游 · 街区插画 · 1∶3,000" title="03 南京 · 夫子庙漫游 · 街区插画 · 1∶3,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-nanjing-fuzimiao.png?v=0b5aa07b2179"></a>
+  <a href="works/01-walking/hankou-risograph/README.md"><img width="48%" alt="01 武汉 · 汉口漫游 · 双色孔版 · 约 1∶20,000" title="01 武汉 · 汉口漫游 · 双色孔版 · 约 1∶20,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/01-hankou-risograph.png?v=47eeda13e705"></a>
+  <a href="works/01-walking/hankou-illustrated/README.md"><img width="48%" alt="02 武汉 · 汉口漫游 · 街区插画 · 1∶12,000" title="02 武汉 · 汉口漫游 · 街区插画 · 1∶12,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c"></a>
 </p>
 
-<p align="center"><sub>PDF　<a href="works/01-walking/hankou-risograph/outputs/C3_hankou_risograph_A4.pdf">01 汉口孔版</a>　·　<a href="works/01-walking/hankou-illustrated/outputs/hankou_schematic_guide_v5_A4.pdf">02 汉口插画</a>　·　<a href="works/01-walking/nanjing-fuzimiao/outputs/walk_A4.pdf">03 夫子庙</a></sub></p>
+<p align="center"><sub>PDF　<a href="works/01-walking/hankou-risograph/outputs/C3_hankou_risograph_A4.pdf">01 汉口孔版</a>　·　<a href="works/01-walking/hankou-illustrated/outputs/hankou_schematic_guide_v5_A4.pdf">02 汉口插画</a></sub></p>
 
 <!-- selection:end -->
 

@@ -23,13 +23,3 @@
 沿着同一条路线，找江汉关的钟楼、巴公房子的转角和江边的码头。
 
 [PDF](hankou-illustrated/outputs/hankou_schematic_guide_v5_A4.pdf) · [PNG](hankou-illustrated/outputs/hankou_schematic_guide_v5.png) · [SVG](hankou-illustrated/outputs/hankou_schematic_guide_v5_editable.svg) · [HTML](hankou-illustrated/outputs/hankou_schematic_guide_v5.html) · [GeoJSON](hankou-illustrated/outputs/hankou_schematic_guide_v5.geojson)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)
-
-## [03　夫子庙漫游 · 街区插画](nanjing-fuzimiao/README.md)
-
-<a href="nanjing-fuzimiao/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-nanjing-fuzimiao.png?v=0b5aa07b2179" width="320" alt="03　夫子庙漫游 · 街区插画"></a>
-
-**南京 · 夫子庙**　河岸　/　A4　/　1∶3,000
-
-在秦淮河两岸寻找来燕桥、文德桥和文源桥，顺着街巷走到乌衣巷。
-
-[PDF](nanjing-fuzimiao/outputs/walk_A4.pdf) · [PNG](nanjing-fuzimiao/outputs/walk.png) · [SVG](nanjing-fuzimiao/outputs/walk.svg) · [HTML](nanjing-fuzimiao/outputs/walk.html) · [GeoJSON](nanjing-fuzimiao/outputs/walk.geojson)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)

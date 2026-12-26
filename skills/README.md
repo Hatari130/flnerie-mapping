@@ -7,7 +7,7 @@
 | 技能 | 适合的任务 | 可以先看的地图 |
 | :-- | :-- | :-- |
 | [双色孔版](risograph-walk-map/SKILL.md) | 用街廓、点阵和两色油墨呈现一片街区，配步行路线和文字目录 | [汉口 · 孔版](../works/01-walking/hankou-risograph/README.md) |
-| [街区插画](illustrated-walk-map/SKILL.md) | 画一段河岸、几条小街和辨路用的地标，输出可编辑 SVG 与双语索引 | [汉口 · 插画](../works/01-walking/hankou-illustrated/README.md) · [夫子庙](../works/01-walking/nanjing-fuzimiao/README.md) |
+| [街区插画](illustrated-walk-map/SKILL.md) | 画一段河岸、几条小街和辨路用的地标，输出可编辑 SVG 与双语索引 | [汉口 · 插画](../works/01-walking/hankou-illustrated/README.md) |
 
 ## 只安装需要的技能
 
@@ -20,7 +20,7 @@
 
 安装后可直接输入以下提示。
 
-> 用 `$illustrated-walk-map` 为夫子庙做一张浅青底的 A4 插画地图，保留贡院街、秦淮河两岸和三座桥。核对标尺与真北，导出 SVG 和 PDF。
+> 用 `$illustrated-walk-map` 画一张浅青底的 A4 汉口漫游图，从江汉关走到粤汉码头。保留长江岸线，把地名放在序号下方。核对标尺与真北，导出 SVG 和 PDF。
 
 > 用 `$risograph-walk-map` 绘制沿江老街的双色孔版地图，用实色街廓和网点绿地表现沿街空间，把每一站的观察笔记排到图上方。
 

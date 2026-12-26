@@ -59,8 +59,7 @@
   ],
   "featured": [
     1,
-    2,
-    3
+    2
   ],
   "works": [
     {
@@ -104,28 +103,6 @@
         "geojson": "hankou_schematic_guide_v5.geojson"
       },
       "caption": "汉口插画"
-    },
-    {
-      "issue": 3,
-      "slug": "nanjing-fuzimiao",
-      "series": "01-walking",
-      "title": "夫子庙漫游",
-      "city": "南京",
-      "area": "夫子庙",
-      "style": "街区插画",
-      "extent": "河岸",
-      "scale": 3000,
-      "paper": "A4",
-      "skill": "illustrated-walk-map",
-      "note": "在秦淮河两岸寻找来燕桥、文德桥和文源桥，顺着街巷走到乌衣巷。",
-      "files": {
-        "pdf": "walk_A4.pdf",
-        "png": "walk.png",
-        "svg": "walk.svg",
-        "html": "walk.html",
-        "geojson": "walk.geojson"
-      },
-      "caption": "夫子庙"
     }
   ]
 }

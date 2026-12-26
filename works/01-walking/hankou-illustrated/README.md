@@ -12,7 +12,7 @@
   <a href="outputs/hankou_schematic_guide_v5.png"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c" width="600" alt="汉口漫游 V5，沿江街区、十处地标和长江"></a>
 </p>
 
-[高清预览](outputs/hankou_schematic_guide_v5_preview.png)　·　[上一期 · 汉口孔版](../hankou-risograph/README.md)　·　[下一期 · 夫子庙](../nanjing-fuzimiao/README.md)
+[高清预览](outputs/hankou_schematic_guide_v5_preview.png)　·　[上一期 · 汉口孔版](../hankou-risograph/README.md)　·　[作品总目](../../README.md)
 
 ## 印刷与交互
 
