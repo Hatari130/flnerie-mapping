@@ -1,4 +1,4 @@
-"""Standalone GCJ-02 conversion from flnerie-mapping/scripts/geo_utils.py (MIT)."""
+"""GCJ-02 conversion. Source: shared/geography/coordinates.py. Bundled for standalone use."""
 
 import math
 

@@ -24,5 +24,7 @@ Thumbs.db
 *.overpass.json
 
 # Issue 02 keeps older proof exports local. V5 is the published plate.
-works/02-hankou-illustrated-walk/outputs/hankou_schematic_guide_v[34]*
+works/01-walking/hankou-illustrated/outputs/hankou_schematic_guide_v[34]*
 .ruff_cache/
+**/outputs/*_editorial.html
+/proof/

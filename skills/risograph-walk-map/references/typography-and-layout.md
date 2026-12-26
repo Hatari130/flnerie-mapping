@@ -83,4 +83,4 @@ And always check `page_count == 1` programmatically and visually after export.
 ## 5. Physical Print Recommendations
 
 - **Paper stock**: `120g–150g` warm uncoated paper (暖白道林纸 / 轻型纸 / 美术纸). Avoid glossy photo paper.
-- **Scalebar check**: Always verify horizontal ground width via `pyproj.Geod(ellps="WGS84")` so the printed scalebar (`500 M · 1:20,000`) has `< 0.1%` error.
+- **Scalebar check**. Compare the geodesic ground width with the physical width of the map inside the rendered PDF. Measure the printed bar independently. Browser scaling and page borders affect the final result. Report approximate scales as such.

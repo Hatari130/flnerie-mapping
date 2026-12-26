@@ -1,0 +1,5 @@
+interface:
+  display_name: "双色孔版漫游图"
+  short_description: "以两色油墨、完整街廓、步行路线和文字目录制作单页 A4 城市漫游图"
+  brand_color: "#1168B8"
+  default_prompt: "用 $risograph-walk-map 画一张街区漫游图，核对街廓边界和步行路线，用钴蓝与朱红排成 A4 单页。"

@@ -12,8 +12,8 @@ WORK = Path(__file__).resolve().parent
 STEM = 'hankou_schematic_guide_v5'
 OUT = WORK / 'outputs'
 GEOD = Geod(ellps='WGS84')
-sys.path.insert(0,str(WORK.parents[1]/'scripts'))
-from geo_utils import wgs84_to_gcj02
+sys.path.insert(0,str(WORK.parents[2]/'shared'/'geography'))
+from coordinates import wgs84_to_gcj02
 
 def numbers(s):
     return list(map(float, re.findall(r'-?\d+(?:\.\d+)?',s)))
@@ -22,7 +22,7 @@ def read(f):
     return json.loads(f.read_text('utf8'))
 
 def verify(directory=OUT):
-    src=WORK.parent/'01-wuhan-hankou-risograph'/'data'
+    src=WORK.parent/'hankou-risograph'/'data'
     places=read(src/'hankou_amap_pois.json')
     original={p['input_name']:p for p in places['pois']+places['metros']}
     route=read(src/'hankou_amap_walking_route.json')

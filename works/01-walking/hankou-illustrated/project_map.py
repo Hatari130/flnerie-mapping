@@ -9,10 +9,10 @@ import shapely as sh
 import pyogrio
 
 BASE=Path(__file__).resolve().parent
-sys.path.insert(0,str(BASE.parents[1]/'scripts'))
-from geo_utils import wgs84_to_gcj02, gcj02_to_wgs84_exact
-AMAP=BASE.parent/'01-wuhan-hankou-risograph'/'data'
-OSM=BASE.parents[2]/'wuhan_travel_maps'/'data'/'osm'
+sys.path.insert(0,str(BASE.parents[2]/'shared'/'geography'))
+from coordinates import wgs84_to_gcj02, gcj02_to_wgs84_exact
+AMAP=BASE.parent/'hankou-risograph'/'data'
+OSM=BASE.parents[3]/'wuhan_travel_maps'/'data'/'osm'
 OUTPUT=BASE/'data'/'hankou-a4.json'
 W,H=1240,1754
 MILLIMETRES=(210,297)
@@ -214,5 +214,9 @@ def compile_map(osm=OSM,amap=AMAP):
     return dict(meta=meta,stops=stops,metros=metros,legs=legs,streets=streets,bank=polyline(shore))
 
 if __name__=='__main__':
-    result=compile_map()
+    import argparse
+    parser=argparse.ArgumentParser(description='Reproject the original Hankou inputs for the illustrated plate.')
+    parser.add_argument('--osm-dir', type=Path, default=OSM, help='Folder with roads.geojson and water_poly.geojson')
+    args=parser.parse_args()
+    result=compile_map(osm=args.osm_dir)
     OUTPUT.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')

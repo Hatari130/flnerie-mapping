@@ -1,0 +1,18 @@
+{
+  "risograph": {
+    "paper": "#FAF7F0",
+    "primary_tint": "#DCE9F5",
+    "primary_mid": "#7CB0DE",
+    "primary": "#1168B8",
+    "accent": "#DF3B36",
+    "accent_body": "#8F2F2B"
+  },
+  "illustrated": {
+    "paper": "#A6D5DB",
+    "street": "#F9FBFA",
+    "water": "#378FB4",
+    "marker": "#009EAC",
+    "facade": "#D75D43",
+    "label": "#2E4B53"
+  }
+}

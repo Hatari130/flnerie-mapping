@@ -10,17 +10,22 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import requests
-from pyproj import Geod
-
 from geo_utils import gcj02_to_wgs84_exact
+from pyproj import Geod
 
 
 def load_amap_key(repo_root: Path) -> str:
     env_key = os.environ.get("AMAP_KEY", "").strip()
     if env_key:
         return env_key
-    local_cfg = repo_root / "config.local.json"
-    if local_cfg.exists():
+    # A single-skill installation and a full checkout can both have local credentials.
+    roots = [repo_root]
+    if repo_root.parent.name == "skills" and (repo_root.parent.parent / "works/catalog.json").is_file():
+        roots.append(repo_root.parent.parent)
+    for base in roots:
+        local_cfg = base / "config.local.json"
+        if not local_cfg.is_file():
+            continue
         cfg = json.loads(local_cfg.read_text(encoding="utf-8"))
         key = str(cfg.get("amap", {}).get("api_key", "")).strip()
         if key and "YOUR_" not in key:

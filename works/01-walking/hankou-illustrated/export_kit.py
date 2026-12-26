@@ -12,7 +12,7 @@ import riverside
 from project_map import Page
 
 BASE = Path(__file__).resolve().parent
-DEST = BASE.parents[1] / "skills" / "illustrated-walk-map" / "assets"
+DEST = BASE.parents[2] / "skills" / "illustrated-walk-map" / "assets"
 SYMBOLS = [
     "clock",
     "emporium",

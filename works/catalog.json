@@ -1,0 +1,131 @@
+{
+  "series": [
+    {
+      "id": "01-walking",
+      "name": "漫游地图",
+      "en": "Walking maps",
+      "focus": "沿街道步行，串起一组可以停留的地点。",
+      "examples": "街区导览、滨水散步"
+    },
+    {
+      "id": "02-urban-fabric",
+      "name": "城市肌理",
+      "en": "Urban fabric",
+      "focus": "观察街廓、建筑与公共空间的关系。",
+      "examples": "图底关系、街巷密度"
+    },
+    {
+      "id": "03-thematic",
+      "name": "城市专题",
+      "en": "Thematic maps",
+      "focus": "比较同一城市中某个指标的空间分布。",
+      "examples": "建筑年代、建筑高度"
+    },
+    {
+      "id": "04-terrain",
+      "name": "自然地形",
+      "en": "Terrain",
+      "focus": "读山脊、谷地与高程变化。",
+      "examples": "等高线、山体晕渲"
+    },
+    {
+      "id": "05-landscape",
+      "name": "水系景观",
+      "en": "Water & landscape",
+      "focus": "从河湖、岸线与绿地理解一片地域。",
+      "examples": "湖群、桥梁与江岸"
+    },
+    {
+      "id": "06-historical",
+      "name": "历史地图",
+      "en": "Historical maps",
+      "focus": "利用有明确年代的资料追踪地域演变。",
+      "examples": "老地图配准、城区变迁"
+    },
+    {
+      "id": "07-transit",
+      "name": "交通网络",
+      "en": "Transit & networks",
+      "focus": "呈现站点、线路和不同方式之间的换乘。",
+      "examples": "地铁、铁路、轮渡"
+    },
+    {
+      "id": "08-experimental",
+      "name": "实验制图",
+      "en": "Experimental maps",
+      "focus": "将材料、符号或制图方法本身作为研究对象。",
+      "examples": "纸艺地图、抽象制图"
+    }
+  ],
+  "featured": [
+    1,
+    2,
+    3
+  ],
+  "works": [
+    {
+      "issue": 1,
+      "slug": "hankou-risograph",
+      "series": "01-walking",
+      "title": "汉口漫游",
+      "city": "武汉",
+      "area": "汉口",
+      "style": "双色孔版",
+      "extent": "街区",
+      "scale": 20000,
+      "nominal": true,
+      "paper": "A4",
+      "skill": "risograph-walk-map",
+      "note": "用钴蓝街廓和朱红步行线，读江汉关到粤汉码头之间的十站。",
+      "files": {
+        "pdf": "C3_hankou_risograph_A4.pdf",
+        "png": "C3_hankou_risograph.png"
+      },
+      "caption": "汉口孔版"
+    },
+    {
+      "issue": 2,
+      "slug": "hankou-illustrated",
+      "series": "01-walking",
+      "title": "汉口漫游",
+      "city": "武汉",
+      "area": "汉口",
+      "style": "街区插画",
+      "extent": "街区",
+      "scale": 12000,
+      "paper": "A4",
+      "skill": "illustrated-walk-map",
+      "note": "沿着同一条路线，找江汉关的钟楼、巴公房子的转角和江边的码头。",
+      "files": {
+        "pdf": "hankou_schematic_guide_v5_A4.pdf",
+        "png": "hankou_schematic_guide_v5.png",
+        "svg": "hankou_schematic_guide_v5_editable.svg",
+        "html": "hankou_schematic_guide_v5.html",
+        "geojson": "hankou_schematic_guide_v5.geojson"
+      },
+      "caption": "汉口插画"
+    },
+    {
+      "issue": 3,
+      "slug": "nanjing-fuzimiao",
+      "series": "01-walking",
+      "title": "夫子庙漫游",
+      "city": "南京",
+      "area": "夫子庙",
+      "style": "街区插画",
+      "extent": "河岸",
+      "scale": 3000,
+      "paper": "A4",
+      "skill": "illustrated-walk-map",
+      "note": "在秦淮河两岸寻找来燕桥、文德桥和文源桥，顺着街巷走到乌衣巷。",
+      "files": {
+        "pdf": "walk_A4.pdf",
+        "png": "walk.png",
+        "svg": "walk.svg",
+        "html": "walk.html",
+        "geojson": "walk.geojson"
+      },
+      "caption": "夫子庙"
+    }
+  ]
+}

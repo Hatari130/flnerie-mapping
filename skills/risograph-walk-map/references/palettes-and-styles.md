@@ -8,7 +8,7 @@ Choose from two vetted families depending on the intended mood:
 
 ## Family A — Classic Risograph 2-Ink Print (High Graphic Punch)
 
-Used for **Issue No.01 (`01-wuhan-hankou-risograph`)**:
+Used for **Issue No.01 (`01-walking/hankou-risograph`)**:
 
 | Style ID | Paper Base | Primary Ink (Blocks / Water / Context Tints) | Accent Ink (Route / Titles / Numbers) | Mood |
 |---|---|---|---|---|

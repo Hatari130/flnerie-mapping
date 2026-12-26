@@ -20,7 +20,7 @@ A4 整页横向在 1∶3,000 时约 630 米，在 1∶12,000 时约 2.52 公里�
 
 ### 有高德搜索结果和路线文件
 
-优先使用用户项目里已有的高德 Web 服务导出。可读取同仓库 `scripts/resolve_amap_route.py` 写出的两份 JSON。准备脚本离线工作，地标和路线分别从文件读取。按步行段的首尾名重排地标，核对同名地点、地铁站与入口。如果路线缺失，省略 `--route`，按点位顺序排列。
+优先使用用户项目里已有的高德 Web 服务导出。可读取同仓库 `skills/risograph-walk-map/scripts/resolve_amap_route.py` 写出的两份 JSON。准备脚本离线工作，地标和路线分别从文件读取。按步行段的首尾名重排地标，核对同名地点、地铁站与入口。如果路线缺失，省略 `--route`，按点位顺序排列。
 
 ```bash
 python -X utf8 scripts/prepare.py --title "沿江漫游" --subtitle "RIVERSIDE WALK" --amap pois.json --route legs.json --roads roads.geojson --water water_poly.geojson --out my-walk

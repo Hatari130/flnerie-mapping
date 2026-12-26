@@ -123,7 +123,7 @@ class MapTests(unittest.TestCase):
         self.assertEqual((qa["walking_m"], qa["caption_count"]), (5668, 5))
         self.assertAlmostEqual(qa["paper_bar_mm"], 500000 / 12000, places=5)
         self.assertAlmostEqual(qa["north_deg"], 54.874743, places=5)
-        cache = read(ROOT / "works" / "02-hankou-illustrated-walk" / "data" / "hankou-a4.json")
+        cache = read(ROOT / "works" / "01-walking" / "hankou-illustrated" / "data" / "hankou-a4.json")
         for j, p in enumerate(cache["stops"], 1):
             c = art.find(f".//*[@id='stop-{j}']/{{*}}circle")
             self.assertLess(hypot(float(c.get("cx")) - p["xy"][0], float(c.get("cy")) - p["xy"][1]), 0.1)

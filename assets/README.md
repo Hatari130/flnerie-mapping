@@ -1,0 +1,20 @@
+# 图形素材　<sub>Artwork</sub>
+
+[漫游制图志](../README.md)　/　[色卡与工具](../shared/README.md)　/　[插画技能](../skills/illustrated-walk-map/SKILL.md)
+
+## 卷首图
+
+[![汉口街区、江岸与渡轮](cover.svg)](cover.svg)
+
+卷首图节选自[汉口插画版](../works/01-walking/hankou-illustrated/README.md)，街巷与岸线来自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，步行规划来自高德地图。为适应横幅进行了取景和装饰性处理。标题已转曲。
+
+## 街区与地标
+
+矢量图标原件随[独立技能](../skills/illustrated-walk-map/SKILL.md)分发。按图册内的组名调用，新增图标的方法见[图面与校样](../skills/illustrated-walk-map/references/design.md)。
+
+[20 个街区图标](../skills/illustrated-walk-map/assets/icons.svg)　·　[8 个江南图标](../skills/illustrated-walk-map/assets/jiangnan.svg)
+
+<a href="../skills/illustrated-walk-map/assets/icons.svg"><img width="48%" valign="top" src="../skills/illustrated-walk-map/assets/icons.svg" alt="街区图标图册"></a>
+<a href="../skills/illustrated-walk-map/assets/jiangnan.svg"><img width="48%" valign="top" src="../skills/illustrated-walk-map/assets/jiangnan.svg" alt="江南图标图册"></a>
+
+[画廊缩略图](gallery/)按已发布的 PDF 生成。需要印刷时请在[作品总目](../works/README.md)下载原件。
