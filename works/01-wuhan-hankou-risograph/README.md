@@ -14,4 +14,4 @@
 - [hankou_amap_pois.json](data/hankou_amap_pois.json) — 高德精确校验 10 处地标 + 4 座地铁站（WGS84）
 - [hankou_amap_walking_route.json](data/hankou_amap_walking_route.json) — 高德逐段真实步行导航折线（WGS84）
 
-![汉口漫游 C3 Risograph](outputs/C3_hankou_risograph.png)
+[![汉口漫游 C3 Risograph](outputs/C3_hankou_risograph_preview.jpg)](outputs/C3_hankou_risograph.png)

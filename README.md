@@ -27,7 +27,9 @@
 - **图纸直达**：[300 DPI 高清图 PNG](works/01-wuhan-hankou-risograph/outputs/C3_hankou_risograph.png) · [单页矢量打印 PDF](works/01-wuhan-hankou-risograph/outputs/C3_hankou_risograph_A4.pdf) · [作品档案说明](works/01-wuhan-hankou-risograph/README.md)
 
 <p align="center">
-  <img src="works/01-wuhan-hankou-risograph/outputs/C3_hankou_risograph.png" alt="Issue No.01 汉口漫游 C3 Risograph 300 DPI" width="760" />
+  <a href="works/01-wuhan-hankou-risograph/outputs/C3_hankou_risograph.png">
+    <img src="works/01-wuhan-hankou-risograph/outputs/C3_hankou_risograph_preview.jpg" alt="Issue No.01 汉口漫游 C3 Risograph" width="760" />
+  </a>
 </p>
 
 ---
