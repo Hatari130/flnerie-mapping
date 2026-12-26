@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉口漫游 · Hankou Walk</title>
+<style>
+* {box-sizing: border-box}
+html,body {margin:0; background:#f6f5f0}
+body {display:grid; min-height:100svh; place-items:center}
+main {width:min(100vw,100svh,1200px)}
+main.a4 {width:min(100vw,70.70707svh,1240px)}
+svg {display:block; width:100%; height:auto; user-select:none}
+#wordmark,[data-stop] {cursor:pointer; outline:0; -webkit-tap-highlight-color:transparent}
+[data-stop].on>circle,[data-stop]:focus-visible>circle {fill:#c85834;stroke:white;stroke-width:3}
+#wordmark:focus-visible,#wordmark:hover {opacity:.8}
+#wordmark[aria-pressed=true] path {color:#164f55}
+#wordmark[aria-pressed=true]>g[aria-label] {fill:#285661}
+#heading rect,#directory rect.hit {pointer-events:all}
+#metro [data-lon] {cursor:help}
+svg.route-on #stop-01[data-lon] .building {transform:translate(91px,927px) scale(.74)}
+@media (max-width:700px) {main {width:100vw}}
+@media screen and (max-height:540px) {main.a4 {width:min(100vw,1240px)}}
+@media print {
+  @page {size:210mm 297mm; margin:0}
+  html,body {display:block; background:white; margin:0; height:296mm; print-color-adjust:exact}
+  main {width:190mm; margin:0 10mm; padding:53.5mm 0 0}
+  main.a4 {width:210mm; height:296.95mm; padding:0; margin:0; overflow:hidden}
+  main.a4 svg {width:210mm; height:296.95mm}
+  #grain {display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<!--SHEET-->
+</main>
+<script>
+const svg=document.querySelector('svg')
+const tag='http://www.w3.org/2000/svg'
+const marks=[...svg.querySelectorAll('[data-stop]')]
+const wordmark=svg.querySelector('#wordmark')
+const walk=svg.querySelector('#walk')
+const label=(el,s)=>{
+  const hint=document.createElementNS(tag,'title')
+  hint.textContent=s
+  el.prepend(hint)
+  const b=el.getBBox(), hit=document.createElementNS(tag,'rect')
+  for(const [k,v] of Object.entries({x:b.x-3,y:b.y-4,width:b.width+6,height:b.height+8,fill:'transparent',class:'hit'})) hit.setAttribute(k,v)
+  hint.after(hit)
+  el.setAttribute('tabindex',0)
+  el.setAttribute('role','button')
+  el.setAttribute('aria-pressed','false')
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault(); el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+  })
+}
+function select(stop) {
+  for(const m of marks){
+    const on=m.dataset.stop===stop
+    m.classList.toggle('on',on)
+    m.setAttribute('aria-pressed',String(on))
+  }
+}
+const mapped=!!svg.querySelector('#scale-500m')
+const routeLabel=mapped?'高德步行路线':'步行顺序'
+function route(show) {
+  walk.style.display=show?'inline':'none'
+  svg.classList.toggle('route-on',show)
+  wordmark.setAttribute('aria-pressed',String(show))
+  wordmark.setAttribute('aria-label',(show?'隐藏':'显示')+routeLabel)
+}
+label(wordmark,mapped?'点按切换高德步行路线 · A4 原尺寸 1∶12,000 · 以编号圆心定位':'点按显示或隐藏步行顺序 · 示意图不按比例绘制')
+route(false)
+wordmark.addEventListener('click',()=>route(walk.style.display==='none'))
+for(const place of svg.querySelectorAll('[data-lon]')){
+  const point=Number(place.dataset.lon).toFixed(6)+', '+Number(place.dataset.lat).toFixed(6)
+  const name=place.getAttribute('aria-label')+(place.dataset.poi?.includes('售票处')?'（售票处）':'')
+  place.setAttribute('aria-label',name+' · WGS84 '+point)
+  if(!place.hasAttribute('data-stop')){
+    const hint=document.createElementNS(tag,'title')
+    hint.textContent=place.getAttribute('aria-label')
+    place.prepend(hint)
+  }
+}
+for(const m of marks){
+  label(m,m.getAttribute('aria-label')+' · 点按对应编号')
+  m.addEventListener('click',()=>select(m.classList.contains('on')?null:m.dataset.stop))
+}
+svg.addEventListener('click',e=>{if(!e.target.closest('[data-stop],#wordmark'))select(null)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){route(false);select(null)}
+})
+</script>
+</body>
+</html>

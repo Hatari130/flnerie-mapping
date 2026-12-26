@@ -1,0 +1,20 @@
+{
+  "title": "汉口漫游",
+  "size": 1200,
+  "blue": "#A6D5DB",
+  "road": "#F9FBFA",
+  "teal": "#009EAC",
+  "label": "#2E4B53",
+  "stops": [
+    ["江汉关博物馆", "Jianghan Customs House", 168, 723],
+    ["江汉路步行街", "Jianghan Road", 235, 238],
+    ["保元里", "Baoyuanli", 366, 247],
+    ["咸安坊", "Xian’anfang", 408, 467],
+    ["巴公房子", "Bagong House", 628, 590],
+    ["宋庆龄汉口旧居", "Soong Ching Ling Residence", 698, 678],
+    ["黎黄陂路", "Lihuangpi Road", 709, 416],
+    ["同兴里", "Tongxingli", 814, 489],
+    ["坤厚里", "Kunhouli", 981, 351],
+    ["粤汉码头", "Yuehan Wharf", 893, 732]
+  ]
+}

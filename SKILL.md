@@ -5,6 +5,8 @@ description: Create print-ready, editorial-grade urban wandering maps (Flânerie
 
 # Flânerie Mapping (`flnerie-mapping`)
 
+For illustrated guides with flat façades, white streets, numbered circles and a compact bilingual index, use the companion [illustrated-walk-map](skills/illustrated-walk-map/SKILL.md) when available. The original risograph and figure-ground workflow is below.
+
 Turn real urban geography into **editorial-grade, print-ready city wandering maps** — bridging the gap between raw GIS accuracy and independent print publishing (Risograph 2-ink, Swiss/Japanese typography, Nolli figure-ground).
 
 Instead of treating a city as a generic POI checklist, this skill separates concerns cleanly:

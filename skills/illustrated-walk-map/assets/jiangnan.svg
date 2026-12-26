@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 736 380" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,sans-serif">
+<title>江南街巷 · Jiangnan streets</title>
+<style>#hall text,#lane text {display:none}</style>
+<defs>
+  <g id="hall" data-box="166 109 -101">
+    <ellipse cx="1" cy="3" rx="78" ry="5" fill="#81b9bc"/>
+    <path d="M-68 -12H68V0H-68Z" fill="#eddfbf"/>
+    <path d="M-61 -55H61V-12H-61Z" fill="#af4630"/>
+    <path d="M-56 -43H56V-14H-56Z" fill="#754236"/>
+    <path d="M-55 -39H55M-55 -25H55" stroke="#d59158" stroke-width="2.5"/>
+    <path d="M-60 -50V-13M-37 -50V-13M-13 -50V-13M13 -50V-13M37 -50V-13M60 -50V-13" stroke="#df6341" stroke-width="6"/>
+    <path d="M-76 -58Q-53 -60 -37 -84H37Q54 -60 76 -58L64 -48H-64Z" fill="#d9963a"/>
+    <path d="M-82 -64Q-53 -59 -37 -87H37Q53 -59 82 -64L76 -57Q0 -47 -76 -57Z" fill="#f6bb52"/>
+    <path d="M-43 -92L-36 -86H36L43 -92M-78 -55Q0 -44 78 -55" stroke="#824536" stroke-width="3.4" fill="none"/>
+    <path d="M-32 -84L-53 -61M32 -84L53 -61M-16 -84L-27 -57M16 -84L27 -57M0 -84V-56" stroke="#ffe3a3" opacity=".75" stroke-width="2"/>
+    <path d="M0 -87V-95" stroke="#864733" stroke-width="2.7"/>
+    <circle cy="-97" r="3.8" fill="#d67e39"/>
+    <rect x="-20" y="-52" width="40" height="15" rx="1" fill="#274655" stroke="#f6c572" stroke-width="2"/>
+    <text y="-41" font-size="10.5" text-anchor="middle" font-weight="650" fill="#ffdf85">{{sign}}</text>
+    <path d="M-19 -12H19L26 3H-26Z" fill="#fff4dc"/>
+    <path d="M-20 -9H20M-22 -5H22M-24 -1H24" stroke="#ceb996" stroke-width="1.7"/>
+    <path d="M-66 -10V-21M-45 -10V-21M-25 -10V-21M-66 -18H-25M66 -10V-21M45 -10V-21M25 -10V-21M66 -18H25" fill="none" stroke="#fff0ce" stroke-width="3"/>
+  </g>
+  <g id="tower" data-box="106 136 -130">
+    <ellipse cy="1" rx="47" ry="5" fill="#81b9bc"/>
+    <path d="M-35 -8H35V1H-35Z" fill="#d4b88f"/>
+    <path d="M-32 -8V-47H-25V-76H-17V-106H17V-76H25V-47H32V-8Z" fill="#c96840"/>
+    <path d="M-25 -13V-36H25V-13Z M-20 -52V-70H20V-52Z M-12 -84V-99H12V-84Z" fill="#473e3c"/>
+    <path d="M-13 -35V-13M13 -35V-13M-8 -70V-52M8 -70V-52M-4 -100V-84M4 -100V-84" stroke="#e39864" stroke-width="3.8"/>
+    <path d="M-36 -105Q-19 -103 0 -122Q19 -103 36 -105L28 -98H-28Z M-44 -78Q-29 -76 -18 -90H18Q29 -76 44 -78L34 -70H-34Z M-52 -45Q-35 -43 -26 -58H26Q35 -43 52 -45L39 -36H-39Z" fill="#395865"/>
+    <path d="M0 -127V-119M-36 -105Q0 -98 36 -105M-44 -78Q0 -69 44 -78M-52 -45Q0 -36 52 -45" stroke="#6b8685" stroke-width="3" fill="none"/>
+    <path d="M-25 -82H25M-33 -53H33M-34 -9H34" stroke="#ffd18c" stroke-width="4"/>
+    <path d="M-35 -12V-21H35V-12M-18 -20V-12M0 -20V-12M18 -20V-12" stroke="#db8455" stroke-width="2.8" fill="none"/>
+    <circle cy="-128" r="2.6" fill="#d39643"/>
+  </g>
+  <g id="lane" data-box="151 81 -75">
+    <ellipse cx="1" cy="1" rx="74" ry="5" fill="#81b9bc"/>
+    <path d="M-68 -43H67V0H-68Z" fill="#fff3cf"/>
+    <path d="M-31 -41H39V0H-31Z" fill="#5f5350"/>
+    <path d="M-30 -41L-7 -18V0H-30ZM38 -41L11 -18V0H38Z" fill="#aa7450"/>
+    <path d="M-21 1L-5 -11H10L26 1Z" fill="#d9c99f"/>
+    <path d="M-66 0V-43H-57V-54H-43V-69H-19V-59H-11V-47H-6V-42H-23V0Z M20 0V-46H13V-53H25V-66H43V-54H57V-45H66V0Z" fill="#f8f1da"/>
+    <path d="M-71 -43H-57V-54H-43V-70H-18V-58H-9V-48H-4M11 -52H24V-66H44V-54H57V-44H70 M-18 -43H22" fill="none" stroke="#435862" stroke-width="5"/>
+    <path d="M-58 -32H-45V-15H-58ZM37 -35H49V-18H37Z" fill="#48616a"/>
+    <path d="M-17 -34V-17M18 -37V-22" stroke="#cb8349" stroke-width="2"/>
+    <ellipse cx="-17" cy="-27" rx="5" ry="6" fill="#d65338"/>
+    <ellipse cx="18" cy="-31" rx="5" ry="6" fill="#d65338"/>
+    <rect x="-23" y="-50" width="46" height="14" fill="#e4c88e"/>
+    <text y="-39" fill="#435052" font-size="10.5" font-weight="700" text-anchor="middle">{{sign}}</text>
+    <path d="M-67 -4H-24M21 -4H66" stroke="#b4ab92" stroke-width="6"/>
+  </g>
+  <g id="stone_bridge" data-box="152 57 -48">
+    <path d="M-72 -21Q0 -53 72 -21V-2H38Q30 -23 0 -23Q-30 -23 -38 -2H-72Z" fill="#c6a975"/>
+    <path d="M-72 -21Q0 -53 72 -21M-72 -31Q0 -65 72 -31M-68 -19V-33M-46 -27V-42M-23 -32V-46M0 -34V-48M23 -32V-46M46 -27V-42M68 -19V-33" fill="none" stroke="#f8ebc8" stroke-width="4.6"/>
+    <path d="M-37 -3Q-30 -23 0 -23Q30 -23 37 -3" stroke="#feecc7" fill="none" stroke-width="5"/>
+    <path d="M-66 3Q-59 7 -52 3T-38 3T-24 3M0 1Q8 5 16 1T32 1T48 1T64 1" stroke="#f0fcf9" fill="none" stroke-width="2.6"/>
+  </g>
+  <g id="huafang" data-box="116 61 -53">
+    <path d="M-54 -17Q0 -8 54 -17L43 -3H-43Z" fill="#623e3b"/>
+    <path d="M-43 -15V-34H39V-15Z" fill="#dd6345"/>
+    <path d="M-39 -31H36V-17H-39Z" fill="#ffe6a5"/>
+    <path d="M-29 -34V-16M-17 -34V-16M-5 -34V-16M7 -34V-16M19 -34V-16M31 -34V-16" stroke="#934733" stroke-width="3"/>
+    <path d="M-50 -39Q-34 -36 -27 -48H26Q35 -36 47 -39L41 -33H-44Z" fill="#365865"/>
+    <path d="M-46 -13H47" stroke="#ffc464" stroke-width="3"/>
+    <path d="M-55 1Q-47 6 -39 1T-23 1T-7 1T9 1T25 1T41 1T57 1" stroke="#f0fcf9" fill="none" stroke-width="2.5"/>
+  </g>
+  <g id="lantern" data-box="32 61 -32">
+    <path d="M0 -30V25" stroke="#805344" stroke-width="2.2"/>
+    <path d="M-8 -19H8V13H-8Z" fill="#995036"/>
+    <ellipse cy="-3" rx="15" ry="14" fill="#d95132"/>
+    <ellipse cy="-3" rx="9" ry="14" fill="#ef7243"/>
+    <path d="M0 -16V10M-7 -17H7M-7 11H7M0 14V24" stroke="#ffbd4e" stroke-width="2.4"/>
+    <circle cy="24" r="2.6" fill="#db6d3b"/>
+  </g>
+  <g id="teapot" data-box="62 44 -24">
+    <ellipse cx="1" cy="16" rx="22" ry="3" fill="#81b9bc"/>
+    <path d="M13 -7Q31 -11 25 3Q23 9 13 6" stroke="#995337" stroke-width="4.5" fill="none"/>
+    <path d="M-14 4Q-23 6 -27 -9L-32 -13L-23 -12L-12 -4Z" fill="#b96540"/>
+    <path d="M-12 -10Q-25 2 -12 13Q0 17 12 13Q26 2 12 -10Z" fill="#be6b44"/>
+    <path d="M-14 -10Q-10 -17 0 -17T14 -10Z" fill="#904b38"/>
+    <circle cy="-18" r="3.6" fill="#904b38"/>
+    <path d="M-13 -3L-14 2" stroke="#edac72" stroke-width="3.5"/>
+    <path d="M-10 13H11" stroke="#8f4634" stroke-width="3.2"/>
+  </g>
+  <g id="osmanthus" data-box="54 52 -26">
+    <path d="M-19 21L17 -17" stroke="#526d57" stroke-width="2.7"/>
+    <path d="M-7 9Q-27 9 -24 -11Q-7 -10 -7 9ZM-4 7Q11 4 19 17Q0 21 -4 7ZM2 -3Q-12 -11 -7 -23Q7 -18 2 -3ZM6 -6Q15 -16 26 -6Q19 3 6 -6Z" fill="#488568"/>
+    <path d="M-9 7L-19 -5M1 10L13 15M1 -5L-4 -18" stroke="#86ad77" fill="none" stroke-width="1.7"/>
+    <g fill="#f3a62f"><circle cx="8" cy="-16" r="5"/><circle cx="16" cy="-19" r="5"/><circle cx="19" cy="-12" r="5"/><circle cx="11" cy="-9" r="5"/></g>
+    <circle cx="14" cy="-14" r="3.5" fill="#fff2bd"/>
+    <g fill="#ffce58"><circle cx="2" cy="1" r="4"/><circle cx="9" cy="0" r="4"/><circle cx="5" cy="-5" r="4"/></g>
+  </g>
+</defs>
+<rect width="736" height="380" fill="#a6d5db"/>
+<use xlink:href="#hall" transform="translate(92 146)"/><use xlink:href="#tower" transform="translate(276 146)"/>
+<use xlink:href="#lane" transform="translate(460 146)"/><use xlink:href="#stone_bridge" transform="translate(644 125)"/>
+<text x="92" y="105" font-size="10.5" text-anchor="middle" font-weight="650" fill="#ffdf85">大成殿</text>
+<text x="460" y="107" font-size="10.5" text-anchor="middle" font-weight="700" fill="#435052">乌衣巷</text>
+<use xlink:href="#huafang" transform="translate(92 285) scale(1.22)"/><use xlink:href="#lantern" transform="translate(276 270) scale(1.87)"/>
+<use xlink:href="#teapot" transform="translate(460 270) scale(1.93)"/><use xlink:href="#osmanthus" transform="translate(644 270) scale(2.1)"/>
+<g fill="#2e4b53" text-anchor="middle" font-size="15">
+<text x="92" y="182">hall</text><text x="276" y="182">tower</text><text x="460" y="182">lane</text><text x="644" y="182">stone_bridge</text>
+<text x="92" y="354">huafang</text><text x="276" y="354">lantern</text><text x="460" y="354">teapot</text><text x="644" y="354">osmanthus</text>
+</g>
+</svg>

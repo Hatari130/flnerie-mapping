@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--TITLE--></title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f6f5ef}
+main{width:min(100vw,70.707svh,1240px)}svg{display:block;width:100%;height:auto}
+[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-stop].on>circle,[data-stop]:focus-visible>circle{fill:#c85834;stroke:white;stroke-width:3}
+#wordmark[aria-pressed=true]>text{fill:#315e67}#wordmark[role=button]:hover{opacity:.85}
+@media screen and (max-height:540px){main{width:min(100vw,1240px)}}
+@media print{@page{size:A4;margin:0}body{display:block;margin:0;min-height:0;print-color-adjust:exact}
+main,svg{width:210mm;height:296.98mm}}
+</style>
+<main><!--MAP--></main>
+<script>
+const svg=document.querySelector('svg'), route=svg.querySelector('#walk')
+const title=svg.querySelector('#wordmark'), marks=svg.querySelectorAll('[data-stop]')
+function bind(node,fn){
+  node.setAttribute('role','button')
+  node.setAttribute('tabindex',0)
+  const rect=document.createElementNS(svg.namespaceURI,'rect')
+  const b=node.getBBox()
+  for(const [k,v] of Object.entries({x:b.x-2,y:b.y-2,width:b.width+4,height:b.height+4,fill:'transparent'})) rect.setAttribute(k,v)
+  node.insertBefore(rect,node.querySelector(':scope > :not(title)'))
+  node.addEventListener('click',fn)
+  node.addEventListener('keydown',event=>{
+    if(event.key===' '||event.key==='Enter'){event.preventDefault();fn()}
+  })
+}
+function activate(id){
+  for(const m of marks){
+    const on=m.dataset.stop===id
+    m.classList.toggle('on',on)
+    m.setAttribute('aria-pressed',String(on))
+  }
+}
+function trace(show){
+  if(!route)return
+  route.style.display=show?'inline':'none'
+  title.setAttribute('aria-pressed',String(show))
+  title.setAttribute('aria-label',show?'隐藏步行路线':'显示步行路线')
+}
+if(route){
+ const tip=document.createElementNS(svg.namespaceURI,'title')
+ tip.textContent='点击标题显示或隐藏步行路线'
+ title.prepend(tip)
+ bind(title,()=>trace(route.style.display==='none'))
+ trace(route.style.display!=='none')
+}
+for(const mark of marks)bind(mark,()=>activate(mark.classList.contains('on')?null:mark.dataset.stop))
+activate(null)
+svg.addEventListener('click',e=>{if(!e.target.closest('[role=button]'))activate(null)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){activate(null);trace(false)}})
+</script>
+</html>
