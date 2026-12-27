@@ -23,3 +23,13 @@
 沿着同一条路线，找江汉关的钟楼、巴公房子的转角和江边的码头。
 
 [PDF](hankou-illustrated/outputs/hankou_schematic_guide_v5_A4.pdf) · [PNG](hankou-illustrated/outputs/hankou_schematic_guide_v5.png) · [SVG](hankou-illustrated/outputs/hankou_schematic_guide_v5_editable.svg) · [HTML](hankou-illustrated/outputs/hankou_schematic_guide_v5.html) · [GeoJSON](hankou-illustrated/outputs/hankou_schematic_guide_v5.geojson)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)
+
+## [03　昙华林＋粮道街 · 街区插画](wuchang-tanhualin/README.md)
+
+<a href="wuchang-tanhualin/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-wuchang-tanhualin.png?v=430c03ffd9bb" width="320" alt="03　昙华林＋粮道街 · 街区插画"></a>
+
+**武汉 · 武昌**　街区　/　A4　/　1∶7,000
+
+从司门口黄鹤楼站 B 口出发，沿粮道街过早，转进昙华林看老建筑，走到昙华林武胜门站 A 口。全程约 2.7 公里。
+
+[PDF](wuchang-tanhualin/outputs/tanhualin-a4.pdf) · [步行线 PDF](wuchang-tanhualin/outputs/tanhualin-route-a4.pdf) · [PNG](wuchang-tanhualin/outputs/tanhualin.png) · [SVG](wuchang-tanhualin/outputs/tanhualin.svg) · [HTML](wuchang-tanhualin/outputs/tanhualin.html) · [GeoJSON](wuchang-tanhualin/outputs/walk.geojson) · [GPX](wuchang-tanhualin/outputs/walk.gpx)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)

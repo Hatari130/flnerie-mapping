@@ -256,6 +256,13 @@ class MapTests(unittest.TestCase):
                     if name == "demo":
                         page.locator("#wordmark").click()
                         self.assertTrue(page.locator("#walk").is_visible())
+                        self.assertTrue(page.locator("#key-routed").is_visible())
+                        page.locator("#city-locator").press("Enter")
+                        self.assertTrue(page.locator("dialog").is_visible())
+                        self.assertGreater(page.locator("dialog use").bounding_box()["width"], 100)
+                        page.keyboard.press("Escape")
+                        self.assertTrue(page.locator("dialog").is_hidden())
+                        self.assertTrue(page.locator("#walk").is_visible())
                     for i in range(1, 11 if name == "demo" else 3):
                         page.locator(f"#index-{i}").click()
                         self.assertEqual(

@@ -59,7 +59,8 @@
   ],
   "featured": [
     1,
-    2
+    2,
+    3
   ],
   "works": [
     {
@@ -103,6 +104,31 @@
         "geojson": "hankou_schematic_guide_v5.geojson"
       },
       "caption": "汉口插画"
+    },
+    {
+      "issue": 3,
+      "slug": "wuchang-tanhualin",
+      "series": "01-walking",
+      "title": "昙华林＋粮道街",
+      "city": "武汉",
+      "area": "武昌",
+      "style": "街区插画",
+      "extent": "街区",
+      "scale": 7000,
+      "paper": "A4",
+      "skill": "illustrated-walk-map",
+      "note": "从司门口黄鹤楼站 B 口出发，沿粮道街过早，转进昙华林看老建筑，走到昙华林武胜门站 A 口。全程约 2.7 公里。",
+      "files": {
+        "pdf": "tanhualin-a4.pdf",
+        "route": "tanhualin-route-a4.pdf",
+        "png": "tanhualin.png",
+        "svg": "tanhualin.svg",
+        "html": "tanhualin.html",
+        "geojson": "walk.geojson",
+        "gpx": "walk.gpx"
+      },
+      "caption": "武昌街巷"
     }
-  ]
+  ],
+  "spotlight": 3
 }

@@ -2,12 +2,13 @@
 
 所有脚本相对本技能目录执行。使用 Python 3.10 以上版本。配置里的文件名相对配置文件，命令行路径相对当前工作目录。示例中的 `my-walk` 是独立工作目录。
 
-## 安装和汉口示例
+## 安装和离线示例
 
 ```bash
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 python -X utf8 scripts/draw.py --demo --out my-walk/proof --print
+python -X utf8 scripts/draw.py --demo-wuchang --out my-walk/wuchang --print
 ```
 
 已安装 Edge 的 Windows 可跳过 Chromium 安装。中文印刷需要本地中文字体，如 Noto Sans CJK SC 或微软雅黑。只要 SVG、HTML、GeoJSON 和校验报告时省略 `--print`，无需浏览器。纯点线只依赖 pyproj，水域和裁切 OSM 数据还使用 Shapely。
@@ -49,10 +50,11 @@ python -X utf8 scripts/prepare.py --title "街区散步" --points places.geojson
   "subtitle": "A WALK BY THE RIVER",
   "data": "map.geojson",
   "north": 0,
-  "legend": [["cup", "咖啡", "Coffee"], ["subway", "地铁站", "Metro"]],
-  "credits": "以编号圆心定位，插画不按比例绘制"
+  "legend": [["subway", "地铁站", "Metro station"]]
 }
 ```
+
+已核实的地铁起终点可配置 `endpoint`。武汉中心城区可用 `"locator": "wuhan"`，其他城市用自己的区位数据。配置和示例见[区位图与出入口](locator.md)。
 
 GeoJSON 根对象为 `FeatureCollection`。每个要素的 `properties.kind` 决定用途。
 
@@ -65,7 +67,7 @@ GeoJSON 根对象为 `FeatureCollection`。每个要素的 `properties.kind` 决
 | water | Polygon 或 MultiPolygon | 闭合水面，可带内环。大多数城市优先用此类型 |
 | shore | LineString | 汉口示例用的特殊岸线。投影后需从左边缘到右边缘，水体向下延伸，底边为版面裁边 |
 
-桥梁中心点可设 `"feature_type": "bridge"`，河上的桥点不会按普通地标落水报错。请先核对真实桥梁几何。在 `source` 保留来源。OSM 使用 `© OpenStreetMap contributors`，触发底部署名。其他来源可通过配置 `attribution`、`credits` 说明。坐标转换推算结果与实际测量应分开表述。
+桥梁中心点可设 `"feature_type": "bridge"`，河上的桥点不会按普通地标落水报错。请先核对真实桥梁几何。在 `source` 保留来源。OSM 使用 `© OpenStreetMap contributors`，触发底部署名。用 `attribution` 标注其他来源。`source_note` 保留在 SVG 说明中。如需额外的纸面脚注，可显式设置 `print_note`。坐标转换推算结果与实际测量应分开表述。
 
 ## 2. 绘图和校样
 
@@ -76,4 +78,4 @@ python -X utf8 scripts/draw.py --config my-walk/map.json --out my-walk/proof --p
 - `walk.svg` 是分层矢量图，文字可编辑。`walk.html` 可离线打开，点标题切换路线、点选编号与索引、按 Esc 复位。纸面显示路线时增加 `--show-route`。
 - `walk.geojson` 保留点、地铁和路线，含源名称及复核标志。`qa.json` 报告方位、图示标尺、27 组距离检查、地标和路线端点间距、图面警告与打印结果。
 - 印刷模式另有 `walk_A4.pdf`、`walk.png`（2480 × 3508，300 DPI）和 `preview.png`。使用实际大小打印，缩放后按图示标尺量距。
-- 本地椭球方位等距投影适合街区尺度。若远离图心造成比例变化超出容差，分成多张。单张图最多 18 个地标，有独立插画图例时最多 12 个。
+- 本地椭球方位等距投影适合街区尺度。若远离图心造成比例变化超出容差，分成多张。单张图最多 18 个地标，加区位图或独立图例时最多 12 个。

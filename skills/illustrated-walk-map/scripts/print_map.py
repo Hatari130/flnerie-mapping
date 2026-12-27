@@ -4,6 +4,7 @@ import shutil
 import struct
 import sys
 import zlib
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import fitz
@@ -34,7 +35,9 @@ def png(data, dpi):
         raise ValueError("Unexpected PNG density chunk.")
     m = round(dpi / 0.0254)
     chunk = b"pHYs" + struct.pack(">IIB", m, m, 1)
-    return data[:33] + struct.pack(">I", 9) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:]
+    return (
+        data[:33] + struct.pack(">I", 9) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:]
+    )
 
 
 def pdf(raw, out, qa):
@@ -65,7 +68,8 @@ def pdf(raw, out, qa):
             for p in page.get_drawings()
             if p["type"] == "s"
             and abs(p["rect"].y0 / mm - 91 * DY) < 0.04
-            and abs((p["rect"].x0 + p["rect"].x1) / (2 * mm) - 902 * DX) < 0.04
+            and abs((p["rect"].x0 + p["rect"].x1) / (2 * mm) - qa.get("bar_center_x", 902) * DX)
+            < 0.04
         ]
         if len(bars) != 1 or abs(bars[0].width / mm - qa["paper_bar_mm"]) > 0.03:
             raise ValueError(f"Printed scale bar differs from planned width. Found {bars}")
@@ -81,10 +85,16 @@ def pdf(raw, out, qa):
 
 def export(out, qa):
     art = (out / "walk.svg").read_text(encoding="utf-8")
+    font_css = ""
+    if qa.get("bar_center_x") and 'id="walk-map"' in art:
+        from wuchang.typeprint import print_sheet
+
+        with TemporaryDirectory() as cache:
+            font_css = print_sheet(art, Path(cache))
     html = (
         '<!doctype html><meta charset="utf-8">'
         f"<style>@page{{size:{W}px {H}px;margin:0}}*{{margin:0;padding:0}}"
-        f"svg{{display:block;width:{W}px;height:{H}px}}</style>" + art
+        f"svg{{display:block;width:{W}px;height:{H}px}}{font_css}</style>" + art
     )
     with sync_playwright() as p:
         browser = launch(p)
@@ -97,7 +107,9 @@ def export(out, qa):
                 page.on("pageerror", lambda err, target=errors: target.append(str(err)))
                 page.on(
                     "console",
-                    lambda msg, target=errors: target.append(msg.text) if msg.type == "error" else None,
+                    lambda msg, target=errors: (
+                        target.append(msg.text) if msg.type == "error" else None
+                    ),
                 )
                 page.set_content(html)
                 page.evaluate("document.fonts.ready")
@@ -119,12 +131,16 @@ def export(out, qa):
                             "Chinese glyphs unavailable. Install a local CJK font, e.g. Noto Sans CJK SC."
                         )
                     raw = page.pdf(
-                        print_background=True, prefer_css_page_size=True, display_header_footer=False
+                        print_background=True,
+                        prefer_css_page_size=True,
+                        display_header_footer=False,
                     )
                 data = page.screenshot()
                 if struct.unpack(">II", data[16:24]) != (W * zoom, H * zoom):
                     raise ValueError("Unexpected PNG dimensions.")
-                (out / ("preview.png" if zoom == 1 else "walk.png")).write_bytes(png(data, 150 * zoom))
+                (out / ("preview.png" if zoom == 1 else "walk.png")).write_bytes(
+                    png(data, 150 * zoom)
+                )
                 page.close()
         finally:
             browser.close()

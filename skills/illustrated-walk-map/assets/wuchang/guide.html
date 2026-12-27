@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#A6D5DB">
+<title>昙华林＋粮道街 · 武昌步行图</title>
+<style>
+:root{--ink:#253f44;--soft:#516f71;--teal:#007886;--line:#ccd8d4;--paper:#f8f7f1;--red:#bb512f;
+--p:min(66vh,calc(100vw - 456px),815px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.72 'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid #94b9b7}a:hover{color:var(--red)}button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:#d1673e solid 2px;outline-offset:4px}
+main{display:grid;grid-template-columns:var(--p) minmax(295px,346px);gap:clamp(28px,4.6vw,72px);align-items:start;justify-content:center;padding:3.35vh 25px}
+#paper-wrap{position:sticky;top:3.35vh;align-self:start;box-shadow:0 3px 14px #28434714;background:#a6d5db}
+#map-frame{overflow:auto;aspect-ratio:210/297;scrollbar-width:thin;scrollbar-color:#789e99 transparent}
+#walk-map{width:100%;height:auto;display:block;user-select:none}
+#walk-map .pin,#walk-map .landmark,#walk-map .index,#walk-map .exit-key,#wordmark{cursor:pointer}
+#walk-map .pin:hover>circle,#walk-map .index:hover>circle,#walk-map .active>circle{fill:#cc603c}
+#city-locator{cursor:zoom-in}
+#city-locator:focus-visible{outline:none}
+#city-locator:focus-visible #locator-focus>circle:first-of-type,#city-locator:hover #locator-focus>circle:first-of-type{stroke:#97371e;stroke-width:2.4}
+#where{color:var(--ink);background:var(--paper);border:0;border-radius:12px;width:min(92vw,670px);padding:clamp(12px,3.7vw,22px);box-shadow:0 12px 65px #173c4566}
+#where::backdrop{background:rgba(18,45,51,.62)}
+#where header{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#where h2{font-size:18px}#where button{height:36px;min-width:44px;color:var(--teal);font-weight:660}
+#where svg{display:block;width:100%;height:auto}
+#where p{font-size:14px;margin-top:12px;line-height:1.65}
+#where small{display:block;color:var(--soft);font-size:11px;margin-top:6px}
+body:has(#where[open]){overflow:hidden}
+#walk-map .pin:focus-visible,#walk-map .index:focus-visible{outline:none}
+#walk-map .exit-key:hover>text,#walk-map .exit-key:focus-visible>text{fill:#925137}
+#walk-map .pin:focus-visible>circle,#walk-map .index:focus-visible>circle{stroke:#fcfcfc;stroke-width:5}
+#walk-map .active-leg{stroke:#c14625;stroke-width:7}
+#walk-map .active-pin{stroke:#b74b28;stroke-width:4.2;fill:none!important;pointer-events:none}
+#walk-map .index.active text:nth-last-child(2){fill:#974529}
+aside{padding-top:9px;min-width:0}
+.city{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.19em;display:flex;align-items:center;gap:12px}
+.city:before{content:"";background:var(--teal);width:32px;height:2px}
+h1,h2,p{padding:0;margin:0}h1{font-size:clamp(25px,2.3vw,33px);letter-spacing:.03em;line-height:1.36;margin:12px 0 3px;font-weight:680}
+.sub{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.115em;color:var(--soft)}
+#stats{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0 18px;padding:15px 0;gap:22px;white-space:nowrap;font-size:13px}
+#stats b{font:600 21px/1.1 'Segoe UI',Arial;color:var(--teal);margin-right:3px}
+.controls{display:flex;align-items:center;gap:7px}button.control{padding:7px 11px;border:1px solid #b7cbc7;border-radius:6px;min-height:40px;font-size:14px}
+.control:hover{border-color:var(--teal);color:var(--teal)}#toggle{display:flex;gap:9px;align-items:center;justify-content:center;color:white;background:var(--teal);border-color:var(--teal);flex:1;font-weight:620}
+#toggle:before{content:"";width:26px;border-top:3px dotted white}
+#toggle[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+#panel{padding:21px 0 15px}
+#step{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+#badge{height:32px;width:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:#008c9b;color:white;font-weight:720;font-size:16px}
+#badge.metro{background:#308274}h2{line-height:1.48;font-size:20px;font-weight:675}
+#caption{font-size:12px;color:var(--soft);margin:7px 0 11px;letter-spacing:.035em}
+#story{font-size:15px;line-height:1.8}#next{color:var(--soft);margin-top:11px;font-size:13px}
+#links{display:flex;gap:16px;margin-top:8px;font-size:13px}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+nav button{padding:4px 0;color:var(--teal);font-weight:640;font-size:14px}
+nav button:hover{color:var(--red)}nav button:disabled{opacity:.35;cursor:default}
+#strip{display:flex;justify-content:space-between;margin:12px 0 16px;gap:2px}
+#strip button{height:24px;width:24px;border-radius:50%;color:var(--teal);font-family:'Segoe UI',Arial;font-size:13px;font-weight:670;display:grid;place-items:center;padding:0}
+#strip button:hover{background:#d4e9e6}#strip button[aria-current="step"]{color:white;background:var(--teal)}
+#strip button:first-child,#strip button:last-child{font-family:inherit;font-size:12px}
+details{border-top:1px solid var(--line);padding-top:11px;margin-top:10px;font-size:12.5px;color:var(--soft)}
+summary{font-size:13px;cursor:pointer;font-weight:630}details p{padding:7px 0 0}footer{font-size:11.5px;margin-top:14px;color:var(--soft)}
+@media(max-width:850px){
+ main{grid-template-columns:minmax(0,596px);padding:0 0 26px;gap:0}
+ #paper-wrap{position:static;box-shadow:none}#map-frame{max-height:none}
+ aside{padding:18px 19px}#stats{margin:14px 0;padding:11px 0;gap:16px}
+ .city{display:none}h1{font-size:23px;margin:0 0 4px}
+ #panel{padding-top:18px}body.picked #heading,body.picked #stats{display:none}
+ .controls{gap:6px}button.control{padding:6px 10px}.sub{font-size:10px}
+}
+@media(max-width:358px){button.control{font-size:12.5px}#strip button{width:22px}#strip{gap:0}}
+@page{size:210mm 297mm;margin:0}
+@media print{
+ html,body{background:#a6d5db!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden;margin:0;padding:0;width:210mm;height:297mm}
+ main,#paper-wrap,#map-frame,#walk-map{position:static!important;display:block!important;overflow:hidden!important;width:210mm!important;height:297mm!important;padding:0!important;margin:0!important;box-shadow:none!important}
+ #walk-map .hit,#walk-map .active-pin,aside,#where,#where::backdrop{display:none!important}
+ #city-locator #locator-focus>circle{stroke:none!important}
+ #walk-map .active>circle,#walk-map .index:hover>circle,#walk-map .pin:hover>circle{fill:#009eac!important}
+ #walk-map .index.active text:nth-last-child(2){fill:#2e4b53}
+ #walk-map .active-leg{stroke:#d7623c;stroke-width:5.6}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="paper-wrap" aria-label="可点击的武昌步行图"><div id="map-frame">@@SVG@@</div></section>
+<aside>
+<header id="heading"><div class="city">武汉　武昌</div><h1>昙华林＋粮道街</h1><p class="sub">TANHUALIN &amp; LIANGDAO STREET</p></header>
+<div id="stats"><span><b>2.7</b> 公里</span><span><b>10</b> 处停留</span><span>步行约 <b>36</b> 分钟</span></div>
+<div class="controls">
+<button id="toggle" class="control" aria-pressed="false">显示路线</button>
+<button id="zoom" class="control" aria-pressed="false">放大</button>
+<button id="printing" class="control">打印 A4</button>
+</div>
+<section id="panel" aria-live="polite">
+<div id="step"><span id="badge" class="metro">M</span><h2 id="spot">从过早走到老街</h2></div>
+<p id="caption">司门口黄鹤楼站 B 口　→　昙华林武胜门站 A 口</p>
+<p id="story">这里是武汉的武昌老城，靠近长江东岸，在东湖以西。沿粮道街挑一份早点，过了棋盘街，左转走云架桥。到昙华林再向西，沿着老建筑的屋檐一路走到得胜桥。</p>
+<p id="next">点左下角小图看街区在武汉的位置。点圆标、地标或索引看每一站，点白色图名开关步行线。</p>
+<div id="links"></div></section>
+<nav aria-label="步行顺序"><button id="prev" disabled>← 上一站</button><button id="reset">全图</button><button id="forward">从 B 口出发 →</button></nav>
+<div id="strip" aria-label="选择站点"></div>
+<details id="how"><summary>点位、步行与制图说明</summary>
+<p id="evidence"></p>
+<p>两个地铁口之间共 2,727 米。高德分段预计时间不含排队、进馆和上坡游览。站点 4 在校门外，站点 6 在翟雅阁临街岔口。店铺和场馆开放情况以现场为准。</p>
+<p>找店请看编号圆标和下方索引。散落的咖啡杯、饮料、小吃和树木只作点缀。黄鹤楼和列车帮助辨认方位。</p>
+<p>高德步行路线与 OSM 路网核于 2026 年 12 月 27 日。B 口接青龙巷的一小段及武胜门站北侧通道参考高德步行线。高德坐标已转换到 WGS84，未实地踏勘。</p>
+<p>左下角的武汉区位图上北下南。橙红圆点表示这次步行的街区范围。主图上方偏左 28° 为北。</p>
+<p>A4 按实际大小打印，关闭页眉页脚，开启背景图形。路线开关决定打印时是否带线。</p>
+</details>
+<footer>街道、建筑与水系 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a><br>底图可离线查看，外链需联网</footer>
+</aside>
+</main>
+<dialog id="where" aria-labelledby="where-heading" aria-describedby="where-text">
+<header><h2 id="where-heading">武汉三镇</h2><button id="close-where" type="button" autofocus>关闭</button></header>
+<svg viewBox="0 0 @@LOCATOR_SIZE@@" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="武汉中心城区，上北下南。橙红色圆点标出昙华林和粮道街。"><use href="#city-locator"></use></svg>
+<p id="where-text">从两江交汇处看，昙华林和粮道街在东南方向，位于武昌老城，靠近长江东岸。再往东就是东湖。</p>
+<small>上北下南　·　© OpenStreetMap contributors</small>
+</dialog>
+<script>
+'use strict';
+const stops=@@STOPS@@;
+const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+const panel=$('#panel'),head=$('#panel').innerHTML,map=$('#walk-map'),frame=$('#map-frame');
+const pins=all('.pin'),index=all('.index'),icons=all('.landmark');
+map.setAttribute('role','group');
+// Hit targets also include the spacing between strokes and between index columns.
+function hitTarget(e,pad=4){
+ let b=e.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+ for(const [key,num] of Object.entries({x:b.x-pad,y:b.y-pad,width:b.width+2*pad,height:b.height+2*pad}))r.setAttribute(key,String(num));
+ r.setAttribute('fill','transparent');r.setAttribute('pointer-events','all');r.setAttribute('aria-hidden','true');r.setAttribute('class','hit');
+ e.prepend(r);
+}
+const exits=all('.exit-key');
+[...index,...exits].forEach(e=>hitTarget(e,6));icons.forEach(e=>hitTarget(e,3));
+hitTarget($('#wordmark'),5);
+pins.forEach(e=>{let r=document.createElementNS('http://www.w3.org/2000/svg','rect'),x=Number(e.dataset.x),y=Number(e.dataset.y);
+ for(const [k,n] of Object.entries({x:x-33,y:y-32,width:66,height:64}))r.setAttribute(k,n);
+ r.setAttribute('fill','transparent');r.setAttribute('class','hit');r.setAttribute('aria-hidden','true');e.prepend(r);
+ let c=e.querySelector('.caption');if(c)hitTarget(c,2)
+});
+const small=()=>matchMedia('(max-width:850px)').matches;
+let select=-1,show=false,big=false;
+function route(value){
+ show=value;
+ $('#toggle').setAttribute('aria-pressed',String(show));
+ $('#toggle').textContent=show?'隐藏路线':'显示路线';
+ $('#wordmark').setAttribute('aria-pressed',String(show));
+ $('#walk').style.display=show?'inline':'none';
+ $('#key-rail').style.display=show?'none':'inline';
+ $('#key-routed').style.display=show?'inline':'none';
+}
+function zoom(value){
+ big=value;map.style.width=big?'200%':'100%';
+ $('#zoom').textContent=big?'还原':'放大';
+ $('#zoom').setAttribute('aria-pressed',String(big));
+ focusMap();
+}
+function focusMap(){
+ let p=pins[select],x=.5,y=.42;
+ if(p){
+  const pt=new DOMPoint(+p.dataset.x,+p.dataset.y).matrixTransform(p.getCTM());
+  x=pt.x/map.clientWidth;y=pt.y/map.clientHeight;
+ }
+ frame.scrollTo({left:x*frame.scrollWidth-frame.clientWidth*.5,top:y*frame.scrollHeight-frame.clientHeight*.52,behavior:'instant'});
+}
+function keyAction(e,fn,label){
+ e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',label);
+ e.addEventListener('click',fn);
+ e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();fn()}});
+}
+function link(url,text){
+ let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;$('#links').append(a)
+}
+function choose(i,fromMap=false){
+ select=Number(i);const d=stops[select];
+ document.body.classList.toggle('picked',!!d);
+ all('#walk-map .active').forEach(x=>x.classList.remove('active'));
+ all('.active-pin').forEach(x=>x.remove());
+ all('[data-leg]').forEach(x=>x.classList.toggle('active-leg',d&&select===Number(x.dataset.leg)));
+ all('#strip button').forEach((e,j)=>{if(j===select)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
+ $('#prev').disabled=select<1;$('#forward').disabled=select===11;
+ $('#forward').textContent=select<0?'从 B 口出发 →':'下一站 →';
+ panel.innerHTML=head;$('#evidence').textContent='';
+ if(!d){zoom(false);return}
+ let metro=select===0||select===11;
+ let pin=pins[select];pin.classList.add('active');
+ if(!metro)index[select-1].classList.add('active');
+ let mark=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ mark.setAttribute('cx',pin.dataset.x);mark.setAttribute('cy',pin.dataset.y);mark.setAttribute('r',metro?21:25);mark.setAttribute('class','active-pin');pin.append(mark);
+ $('#spot').textContent=d.name;$('#badge').textContent=metro?'M':select;$('#badge').classList.toggle('metro',metro);
+ $('#caption').textContent=(select===0?'起点':select===11?'终点':'第 '+select+' 站')+'　·　'+d.entry+'　·　已走 '+d.accumulated.toLocaleString('zh-CN')+' 米';
+ $('#story').textContent=d.read;$('#evidence').textContent=d.note;
+ $('#next').textContent=d.next?'下一站　'+d.next+'　·　'+d.metres+' 米':'全程 2,727 米　·　步行约 36 分钟';
+ if(d.nav)link(d.nav,'高德步行至下一站');link(d.pin,'地点');link(d.osm,'OSM');
+ if(big)focusMap();
+ if(fromMap&&small())$('.controls').scrollIntoView({block:'center',behavior:'instant'});
+}
+stops.forEach((s,i)=>{
+ const b=document.createElement('button');
+ b.textContent=i===0?'起':i===11?'终':i;
+ b.setAttribute('aria-label',s.name);b.title=s.name;b.onclick=()=>choose(i);$('#strip').append(b);
+});
+[...pins,...index,...exits].forEach(e=>keyAction(e,()=>choose(e.dataset.stop,true),'查看'+stops[e.dataset.stop].name));
+icons.forEach(e=>e.addEventListener('click',()=>choose(e.dataset.stop,true)));
+keyAction($('#wordmark'),()=>route(!show),'切换步行路线');
+const where=$('#where');
+keyAction($('#city-locator'),()=>where.showModal(),'放大武汉区位图，查看昙华林和粮道街所在的位置');
+$('#city-locator').setAttribute('aria-haspopup','dialog');
+$('#close-where').onclick=()=>where.close();
+where.addEventListener('click',e=>{
+ const b=where.getBoundingClientRect();
+ if(e.target===where&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))where.close();
+});
+$('#toggle').onclick=()=>route(!show);
+$('#zoom').onclick=()=>{zoom(!big);if(small())$('#paper-wrap').scrollIntoView({block:'start'})};
+$('#printing').onclick=()=>window.print();
+$('#prev').onclick=()=>choose(Math.max(0,select-1));$('#forward').onclick=()=>choose(Math.min(11,select+1));
+$('#reset').onclick=()=>{choose(-1);if(small())window.scrollTo(0,0)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!where.open)choose(-1)});
+let pos;window.addEventListener('beforeprint',()=>{pos=[frame.scrollLeft,frame.scrollTop];frame.scrollTo(0,0)});
+window.addEventListener('afterprint',()=>{if(pos)frame.scrollTo(...pos)});
+route($('#walk').style.display !== 'none');
+</script>
+</body></html>

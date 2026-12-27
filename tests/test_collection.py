@@ -180,11 +180,25 @@ assert max(abs(x-y) for x,y in zip(point,gps)) < 1e-8
                 with (path / w["files"]["png"]).open("rb") as f:
                     self.assertEqual(sorted(struct.unpack(">II", f.read(24)[16:])), [2480, 3508])
 
+    def test_standalone_feature_keeps_the_hankou_pair(self):
+        data = deepcopy(self.data)
+        data.update(featured=[1, 2, 3], spotlight=3)
+        selection = catalog.selection(data)
+        self.assertEqual(selection.count('width="48%"'), 2)
+        self.assertEqual(selection.count('width="440"'), 1)
+        self.assertEqual(selection.count("03-wuchang-tanhualin.png"), 1)
+        self.assertIn("tanhualin-route-a4.pdf", selection)
+        self.assertIn("昙华林武胜门站 A 口", selection)
+        data["spotlight"] = 9000
+        with self.assertRaises(ValueError):
+            catalog.check(data)
+
     def test_two_featured_maps_keep_preview_and_pdf_order(self):
         example = deepcopy(self.data)
         pair = [w for w in example["works"] if "pdf" in w["files"]][:2]
         self.assertEqual(len(pair), 2)
         pair.reverse()
+        example.pop("spotlight", None)
         example["featured"] = [w["issue"] for w in pair]
         selection = catalog.selection(example)
         self.assertEqual(selection.count('width="48%"'), 2)

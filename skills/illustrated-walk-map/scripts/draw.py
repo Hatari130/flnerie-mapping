@@ -83,7 +83,9 @@ def map_layers(lines, polys, cfg, local, qa, show):
                     + '"/>'
                 )
     if local:
-        lettering = local["river_lettering"] + text(0, 54, "YANGTZE RIVER", 25.8, 680, WHITE, space=3.9)
+        lettering = local["river_lettering"] + text(
+            0, 54, "YANGTZE RIVER", 25.8, 680, WHITE, space=3.9
+        )
         water.append(at(620, 1147, lettering, 0.54, -4.8, 'id="river-lettering" opacity=".58"'))
         water.append(local["waves"])
     names = []
@@ -135,7 +137,7 @@ def heading(cfg, local, qa):
     lettering = (
         at(0, 0, local["lettering"], 1.08)
         if local
-        else text(0, 41, title, 43, 770, "#FFFFFF", "start", 2.5, 640)
+        else text(0, 41, title, 58, 750, "#FFFFFF", "start", 2.6, 640)
     )
     distance = "" if qa["walking_m"] is None else f"{qa['walking_m'] / 1000:.1f} km"
     phrase = cfg.get("subtitle", "")
@@ -146,10 +148,48 @@ def heading(cfg, local, qa):
     return at(54, 62, lettering + sub, attrs='id="wordmark" aria-label="' + escape(title) + '"')
 
 
-def directory(stops, legend):
+def contextual_key(stations, lines, show):
+    """Use only markers present in this walk. Illustration motifs never supply a shop location."""
+    endpoints = {p.get("endpoint"): p for p in stations if p.get("endpoint")}
+    rows = [endpoints[k] for k in ("start", "finish") if k in endpoints]
+    if not rows and stations:
+        rows = [dict(name="地铁站", name_en="Metro station")]
+    trace = any(p["kind"] == "walking" for p in lines)
+    parts = []
+    for i, station in enumerate(rows):
+        y = 1548 + i * 56
+        role = station.get("endpoint", "metro")
+        subtitle = station.get("name_en") or {"start": "Start", "finish": "Finish"}.get(role, "")
+        parts.append(
+            group(
+                [
+                    icon("subway", 106, y + 1, 1.2),
+                    text(149, y, station["name"], 22.4, 650, INK, "start", 0.3, 231),
+                    text(149, y + 22, subtitle, 17.35, 480, INK, "start", limit=231),
+                ],
+                f'id="key-{role}"',
+            )
+        )
+    if trace:
+        y = 1548 + len(rows) * 56
+        visible = "inline" if show else "none"
+        parts.append(
+            group(
+                [
+                    f'<path d="M84 {y + 1}h44" stroke="#D96143" stroke-dasharray="3.75 8.5" stroke-width="5.25"/>',
+                    text(149, y, "步行路线", 22.4, 650, INK, "start"),
+                    text(149, y + 22, "Walking route", 17.35, 480, INK, "start"),
+                ],
+                f'id="key-routed" style="display:{visible}"',
+            )
+        )
+    return group(parts, 'id="map-key"')
+
+
+def directory(stops, legend, context=""):
     if len(legend) > 6:
         raise ValueError("Choose up to six legend motifs.")
-    cols = 2 if legend or len(stops) <= 12 else 3
+    cols = 2 if context or legend or len(stops) <= 12 else 3
     if len(stops) > cols * 6:
         raise ValueError("With a pictorial legend use up to 12 stops, or split the guide.")
     rows = ceil(len(stops) / cols)
@@ -159,7 +199,7 @@ def directory(stops, legend):
     def height(j, count):
         return 1509 + (j - (count - 1) / 2) * min(75, 300 / max(count - 1, 1))
 
-    index = []
+    index = [context]
     for j, (key, cn, en) in enumerate(legend):
         y = height(j, len(legend))
         if key == "subway":
@@ -175,13 +215,17 @@ def directory(stops, legend):
                 text(151, y + 22, en, 17.7, 480, INK, "start", limit=224),
             ]
         )
-    left = 432 if legend else 96
+    left = 440 if context else (432 if legend else 96)
     step = (1176 - left) / cols
-    if legend and cols == 2:
-        step = 408
+    if (legend or context) and cols == 2:
+        step = 403 if context else 408
     for j, p in enumerate(stops):
         x = left + step * (j // rows)
-        y = height(j % rows, rows)
+        y = (
+            1384 + (j % rows) * min(69, 276 / max(1, rows - 1))
+            if context
+            else height(j % rows, rows)
+        )
         num = p["stop_no"]
         limit = min(step - 83, 1168 - x - 36)
         letters = text(x + 38, y, p["name"], 22.5, 670, INK, "start", 0.35, limit)
@@ -212,12 +256,51 @@ def draw(cfg, data, show=False):
     pins, route_clip = markers(stops + stations, qa)
     cartography = map_layers(lines, polys, cfg, local, qa, show)
     osm = any("OpenStreetMap" in str(f["properties"].get("source", "")) for f in data["features"])
-    attribution = (
-        "© OpenStreetMap contributors · openstreetmap.org/copyright"
-        if osm
-        else cfg.get("attribution", "")
-    )
-    note = cfg.get("credits", "以编号圆心定位，插画不按比例绘制")
+    note = cfg.get("source_note", cfg.get("credits", "以编号圆心定位，插画不按比例绘制"))
+    context = ""
+    legend = []
+    if cfg.get("locator"):
+        from city_locator import credit, load_context, render
+
+        city = load_context(cfg["locator"])
+        osm = osm or "OpenStreetMap" in city.get("attribution", "")
+        coords = [pt for leg in lines if leg["kind"] == "walking" for pt in leg["ll"]]
+        complete = qa["walking_m"] is not None
+        if not complete:
+            coords.extend(
+                p["ll"] for p in stops + stations if p["kind"] == "landmark" or p.get("endpoint")
+            )
+        inset, qa["locator"] = render(city, coords)
+        context = at(63, 1365, inset, attrs='id="locator-block"') + contextual_key(
+            stations, lines, show
+        )
+        if cfg.get("legend"):
+            qa["warnings"].append("The locator layout uses only the mapped transport key.")
+    else:
+        on_map = {p["icon"] for p in stops if p.get("icon")}
+        if stations:
+            on_map.add("subway")
+        for entry in cfg.get("legend", []):
+            if entry[0] in on_map:
+                legend.append(entry)
+            else:
+                qa["warnings"].append(f"Skipped legend icon without a mapped feature: {entry[0]}")
+    attribution = "© OpenStreetMap contributors" if osm else cfg.get("attribution", "")
+    if context:
+        footer = at(881, 1719, credit(city, attribution))
+    else:
+        footer = text(1177, 1719, attribution, 13.4, 500, "#355E66", "end", limit=550)
+    if cfg.get("print_note"):
+        footer += text(64, 1719, cfg["print_note"], 13.4, 500, "#355E66", "start", limit=550)
+    top = 148 if local else 186
+    if not local and (
+        any(p["xy"][1] < 215 for p in stops + stations)
+        or any(y < 201 for line in lines if line["kind"] == "walking" for x, y in line["xy"])
+    ):
+        top = 148
+        qa["warnings"].append(
+            "Check title clearance. Reframe the whole map to keep entrances visible."
+        )
     title = escape(cfg["title"])
     svg = "".join(
         [
@@ -231,19 +314,15 @@ def draw(cfg, data, show=False):
                 f'<title id="heading">{title}</title><desc id="desc">{escape(attribution)} · {escape(note)} · '
                 f"A4 1∶{page.scale:,} · 真北顺时针 {page.north:.2f}°</desc>"
             ),
-            '<defs><clipPath id="map-window"><rect y="148" width="1240" height="1166"/></clipPath></defs>',
+            f'<defs><clipPath id="map-window"><rect y="{top}" width="1240" height="{1314 - top}"/></clipPath></defs>',
             route_clip,
             layer("paper", rect(0, 0, W, H, PAPER)),
             cartography,
             layer("heading-art", heading(cfg, local, qa)),
             layer("orientation", instruments(page)),
             pins,
-            directory(stops, cfg.get("legend", [])),
-            layer(
-                "credits",
-                text(64, 1726, attribution, 13.4, 500, "#355E66", "start", limit=525)
-                + text(1176, 1726, note, 13.4, 500, "#355E66", "end", limit=550),
-            ),
+            directory(stops, legend, context),
+            layer("credits", footer),
             "</svg>",
         ]
     )
@@ -267,6 +346,10 @@ def draw(cfg, data, show=False):
 def build(config, out, printing=False, show=False):
     cfg = read(config)
     data = read(config.parent / cfg["data"])
+    if cfg.get("locator"):
+        from city_locator import load_context
+
+        cfg["locator"] = load_context(cfg["locator"], config.parent)
     svg, qa = draw(cfg, data, show)
     out.mkdir(parents=True, exist_ok=True)
     (out / "walk.svg").write_text(svg, encoding="utf-8")
@@ -286,6 +369,7 @@ def build(config, out, printing=False, show=False):
             "name_en",
             "kind",
             "stop_no",
+            "endpoint",
             "from_no",
             "to_no",
             "distance_m",
@@ -317,6 +401,11 @@ if __name__ == "__main__":
         "--config", type=Path, help="JSON sheet settings. Paths are relative to this file."
     )
     pick.add_argument("--demo", action="store_true", help="Render the bundled Hankou example.")
+    pick.add_argument(
+        "--demo-wuchang",
+        action="store_true",
+        help="Rebuild the Tanhualin + Liangdao walk, including both metro exits and a north-up inset.",
+    )
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument(
         "--print",
@@ -328,8 +417,28 @@ if __name__ == "__main__":
         "--show-route", action="store_true", help="Start with the supplied walking legs visible."
     )
     args = parser.parse_args()
+    if args.demo_wuchang:
+        import subprocess
+        import sys
+
+        command = [
+            sys.executable,
+            "-X",
+            "utf8",
+            str(Path(__file__).resolve().parent / "wuchang" / "render.py"),
+            "--out",
+            str(args.out),
+        ]
+        if args.printing:
+            command.append("--print")
+        if args.show_route:
+            command.append("--show-route")
+        raise SystemExit(subprocess.call(command))
     report = build(
-        ASSETS / "hankou.json" if args.demo else args.config, args.out, args.printing, args.show_route
+        ASSETS / "hankou.json" if args.demo else args.config,
+        args.out,
+        args.printing,
+        args.show_route,
     )
     print(
         f"{report['stop_count']} stops, {report['leg_count']} legs · 1:{report['scale']} · N {report['north_deg']:.2f}°"

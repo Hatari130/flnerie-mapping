@@ -175,7 +175,9 @@ def project(cfg, data):
         x, y = page.xy(p["ll"])
         p["xy"] = (x, y)
         if not (28 < x < W - 28 and 165 < y < 1260):
-            raise ValueError(f"{p['name']} is off the map. Reframe or increase the scale denominator.")
+            raise ValueError(
+                f"{p['name']} is off the map. Reframe or increase the scale denominator."
+            )
         qa["points"].append(
             {"name": p["name"], "coordinates": p["ll"], "xy": [round(x, 3), round(y, 3)]}
         )
@@ -196,23 +198,35 @@ def project(cfg, data):
                 qa["warnings"].append(
                     p["name"] + " · marker falls inside water. Check centroid, landing and access."
                 )
+    # Optional start/finish metro exits are part of the itinerary, but not numbered attractions.
+    itinerary = {p["stop_no"]: p for p in stops}
+    for station in stations:
+        role = station.get("endpoint")
+        if not role:
+            continue
+        if role not in ("start", "finish"):
+            raise ValueError("Set endpoint to start or finish on a verified metro exit.")
+        number = 0 if role == "start" else len(stops) + 1
+        if number in itinerary:
+            raise ValueError(f"More than one {role} metro exit.")
+        itinerary[number] = station
     pairs = set()
     for leg in walk:
         i, j = leg["from_no"], leg["to_no"]
-        if not (1 <= i < j <= len(stops) and j == i + 1) or (i, j) in pairs:
+        if i not in itinerary or j not in itinerary or j != i + 1 or (i, j) in pairs:
             raise ValueError("Give each walking leg a unique consecutive from_no and to_no.")
         pairs.add((i, j))
         if any(not (0 <= x <= W and 148 <= y <= 1290) for x, y in leg["xy"]):
             raise ValueError(f"Leg {i}–{j} is outside the map. Reframe to show the whole route.")
         gaps = [
             round(GEO.inv(*stop["ll"], *pt)[2], 1)
-            for stop, pt in ((stops[i - 1], leg["ll"][0]), (stops[j - 1], leg["ll"][-1]))
+            for stop, pt in ((itinerary[i], leg["ll"][0]), (itinerary[j], leg["ll"][-1]))
         ]
         qa["route_end_offsets_m"].append({"leg": [i, j], "metres": gaps})
         if max(gaps) > 30:
             qa["warnings"].append(f"Check endpoints of leg {i}–{j} ({max(gaps):g} m from marker)")
     complete = (
-        len(walk) == len(stops) - 1
+        len(walk) == len(itinerary) - 1
         and walk
         and all(
             isfinite(float(p.get("distance_m") or 0)) and float(p.get("distance_m") or 0) > 0

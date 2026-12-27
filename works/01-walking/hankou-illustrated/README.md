@@ -12,7 +12,7 @@
   <a href="outputs/hankou_schematic_guide_v5.png"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/02-hankou-illustrated.png?v=37923cc3f00c" width="600" alt="汉口漫游 V5，沿江街区、十处地标和长江"></a>
 </p>
 
-[高清预览](outputs/hankou_schematic_guide_v5_preview.png)　·　[上一期 · 汉口孔版](../hankou-risograph/README.md)　·　[作品总目](../../README.md)
+[高清预览](outputs/hankou_schematic_guide_v5_preview.png)　·　[上一期 · 汉口孔版](../hankou-risograph/README.md)　·　[下一期 · 昙华林＋粮道街](../wuchang-tanhualin/README.md)　·　[作品总目](../../README.md)
 
 ## 印刷与交互
 
@@ -32,7 +32,7 @@
 
 ## 两种复用方式
 
-**通用技能**可以单独下载。在技能目录运行 `python -X utf8 scripts/draw.py --demo --out proof --print` 可用本机中文字体重建这套布局。插画、地名、配色与纸面比例保持一致，字体、纸纹和少数装饰会随渲染方式变化。新城市从自备的点位和 OSM 数据开始。
+**通用技能**可以单独下载。在技能目录运行 `python -X utf8 scripts/draw.py --demo --out proof --print` 可用本机中文字体重绘。新版技能沿用汉口的点位、街巷和比例，左下角改用武汉区位图。旧版图例保存在本页的 V5 原稿中。新城市从自备的点位和 OSM 数据开始。
 
 **原版 V5** 的 SVG 生成器保留手绘标题、精确字形和纸纹。需要 Python 3.10 以上版本、fontTools、Playwright、PyMuPDF 与 Edge 或 Chromium，使用本机 Noto Sans SC 和 Artifakt Element。字体文件没有随仓库分发。需要检查字体时见 `plate.py` 的查找路径，或设置 `HANKOU_FONTS`。直接查看转曲版和 PDF 无需安装字体。
 

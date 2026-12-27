@@ -1,0 +1,44 @@
+{
+ "amap_utc": "2026-12-27T11:54:14+00:00",
+ "osm_utc": "2026-12-27T11:43:27Z",
+ "legs": 11,
+ "metres": 2727,
+ "seconds": 2181,
+ "map_anchors": 12,
+ "scale_denominator": 7000,
+ "rotation_from_true_north_deg": -28.0,
+ "samples": 1393,
+ "sample_interval_m": 2,
+ "p50_m": 3.3,
+ "p95_m": 8.5,
+ "max_m": 37.1,
+ "fraction_within_10m_percent": 96.7,
+ "max_endpoint_offset_m": 9.1,
+ "largest_gap_m": 0.6,
+ "cartographic_length_m": 2751.9,
+ "osm_comparison_length_m": 2694.8,
+ "osm_refs": [
+  105571816,
+  740776416,
+  105855311,
+  105570368,
+  1411750190,
+  740776415
+ ],
+ "osm_nodes": [
+  1218865132,
+  1218886699,
+  1218886839,
+  1218865066,
+  1218865193
+ ],
+ "amap_offset_at_osm_nodes_m": [
+  3.0,
+  11.5,
+  3.5,
+  1.4,
+  4.8
+ ],
+ "unconnected_building_crossings": 0,
+ "building_polygons_tested": 513
+}

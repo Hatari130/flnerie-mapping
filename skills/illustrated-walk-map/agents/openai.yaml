@@ -1,4 +1,4 @@
 interface:
   display_name: "插画漫游地图"
-  short_description: "为一个步行街区绘制带有真实街巷、地标插画和双语索引的 A4 地图"
-  default_prompt: "用 $illustrated-walk-map 为一个步行街区做一张简洁的 A4 插画漫游地图，按地理坐标绘制并核对指北针和比例尺。"
+  short_description: "用真实街巷、城市区位图、地标插画和双语索引绘制 A4 街区漫游图"
+  default_prompt: "用 $illustrated-walk-map 为一个步行街区做一张简洁的 A4 插画漫游地图，按地理坐标绘制，配上区位小图并核对真北与比例尺。"

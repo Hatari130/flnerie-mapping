@@ -201,7 +201,7 @@ def main():
         cfg["scale"] = args.scale
     if args.amap:
         features = amap_features(read(args.amap), read(args.route) if args.route else None)
-        cfg["credits"] = "高德地图    ·    以编号圆心定位，插画不按比例绘制"
+        cfg["source_note"] = "点位与步行规划取自高德地图。"
     else:
         if args.route:
             arg.error("--route is the companion file to --amap. Put GeoJSON walking lines in --points.")

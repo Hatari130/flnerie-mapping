@@ -1,0 +1,995 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "stop-0",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.2971535,
+     30.5499878
+    ]
+   },
+   "properties": {
+    "order": 0,
+    "name": "司门口黄鹤楼站 B 口",
+    "label": "B",
+    "kind": "metro",
+    "amap_id": "BX10034398",
+    "osm_ref": "node/11894772509",
+    "note": "OSM 出口 B 与高德相差约18米，采用高德 B 口，按其步行引导接入青龙巷。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "出口",
+    "name_en": "Simenkou Yellow Crane Tower · B",
+    "endpoint": "start"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-1",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.2978347,
+     30.5508764
+    ]
+   },
+   "properties": {
+    "order": 1,
+    "name": "得胜桥南口",
+    "label": "1",
+    "kind": "landmark",
+    "amap_id": "B0FFLKY2WC",
+    "osm_ref": "way/740776415",
+    "note": "高德标为粮道街与青龙巷交叉口，亦标为中华路与粮道街交叉口。OSM 在此交汇得胜桥、中华路、青龙巷和粮道街。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "路口",
+    "name_en": "Deshengqiao St · South End",
+    "stop_no": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-2",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3003006,
+     30.5505916
+    ]
+   },
+   "properties": {
+    "order": 2,
+    "name": "赵师傅油饼包烧麦",
+    "label": "2",
+    "kind": "landmark",
+    "amap_id": "B001B09GR7",
+    "osm_ref": "node/4728230917",
+    "note": "OSM 标为天天红油赵师傅热干面，描述提及烧麦油饼。与高德店铺中心相差约30米，不能认定为同一店门。按高德粮道街139号的导航入口落点。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Zhao’s Shaomai Pocket",
+    "stop_no": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-3",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3039609,
+     30.5499967
+    ]
+   },
+   "properties": {
+    "order": 3,
+    "name": "熊太婆原汤水饺",
+    "label": "3",
+    "kind": "landmark",
+    "amap_id": "B0FFG35A1D",
+    "osm_ref": "way/740776416",
+    "note": "OSM 未找到同名店铺。按高德粮道街店入口落点，对照 OSM 粮道街及胭脂路、双柏前街两个相邻路口。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Granny Xiong’s Dumplings",
+    "stop_no": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-4",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3057754,
+     30.5497767
+    ]
+   },
+   "properties": {
+    "order": 4,
+    "name": "武汉中学校门",
+    "label": "4",
+    "kind": "landmark",
+    "amap_id": "B001B0IZWE",
+    "osm_ref": "way/911693766",
+    "note": "OSM 武汉中学范围覆盖高德学校位置。采用高德南侧临街入口，避免把路线引入校园。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "校门",
+    "name_en": "Wuhan High School",
+    "stop_no": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-5",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3078895,
+     30.5494231
+    ]
+   },
+   "properties": {
+    "order": 5,
+    "name": "元氏三鲜豆皮",
+    "label": "5",
+    "kind": "landmark",
+    "amap_id": "B0K26RPUCM",
+    "osm_ref": "way/740776416",
+    "note": "OSM 未找到同名店铺。采用高德粮道街店入口，在 OSM 棋盘街口以西的粮道街旁。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Yuan’s Three-Delicacy Doupi",
+    "stop_no": 5
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-6",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3096087,
+     30.5532628
+    ]
+   },
+   "properties": {
+    "order": 6,
+    "name": "翟雅阁",
+    "label": "6",
+    "kind": "landmark",
+    "amap_id": "B0MAAH9VG1",
+    "osm_ref": "way/1120163129",
+    "note": "高德场馆位置落在 OSM 翟雅閣健身所内。到门口还需南行38米，主线采用高德进场前的临街转折点，与 OSM 校园支路口核对。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "街口",
+    "name_en": "James Jackson Memorial Gym",
+    "stop_no": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-7",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3078492,
+     30.5537617
+    ]
+   },
+   "properties": {
+    "order": 7,
+    "name": "昙华林近代教育博物馆",
+    "label": "7",
+    "kind": "landmark",
+    "amap_id": "B0MAZREW3F",
+    "osm_ref": "way/1120163127",
+    "note": "高德地点在 OSM 标作武昌历史文化博物馆的建筑轮廓内。采用高德和武汉文明网的现名。导航止于临街处，无独立入口字段。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "展馆位置",
+    "name_en": "Museum of Modern Education",
+    "stop_no": 7
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-8",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3042821,
+     30.5545066
+    ]
+   },
+   "properties": {
+    "order": 8,
+    "name": "仁济医院旧址",
+    "label": "8",
+    "kind": "landmark",
+    "amap_id": "B001B1ASK4",
+    "osm_ref": "way/1411750229",
+    "note": "高德地点在 OSM 仁济医院旧址建筑内，路线取临昙华林一侧入口。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Former Renji Hospital",
+    "stop_no": 8
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-9",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3033583,
+     30.5548401
+    ]
+   },
+   "properties": {
+    "order": 9,
+    "name": "瑞典教区旧址",
+    "label": "9",
+    "kind": "landmark",
+    "amap_id": "B0IAV4AN76",
+    "osm_ref": "way/1031883920",
+    "note": "OSM 地块的别名为瑞典教区旧址。高德入口在建筑群西南侧街边，路线不含上坡及院内游览。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Former Swedish Mission",
+    "stop_no": 9
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-10",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3007467,
+     30.5554042
+    ]
+   },
+   "properties": {
+    "order": 10,
+    "name": "崇真堂",
+    "label": "10",
+    "kind": "landmark",
+    "amap_id": "B0FFLDMHKW",
+    "osm_ref": "way/1031294118",
+    "note": "高德地点在 OSM 基督教崇真堂建筑内。数字标的是昙华林街边入口，建筑在巷内。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "临街入口",
+    "name_en": "Chongzhen Church",
+    "stop_no": 10
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "stop-11",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.2997649,
+     30.5558616
+    ]
+   },
+   "properties": {
+    "order": 11,
+    "name": "昙华林武胜门站 A 口",
+    "label": "A",
+    "kind": "metro",
+    "amap_id": "BX10034975",
+    "osm_ref": "node/11807188510",
+    "note": "OSM 出口 A 与高德相差约10米，采用高德 A 口。",
+    "geo_source": "AMap GCJ-02 → WGS84",
+    "entry_type": "出口",
+    "name_en": "Tanhualin Wushengmen · A",
+    "endpoint": "finish"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-1",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.2971516,
+      30.5499868
+     ],
+     [
+      114.2969827,
+      30.5503299
+     ],
+     [
+      114.2969787,
+      30.5503299
+     ],
+     [
+      114.2971735,
+      30.5503766
+     ],
+     [
+      114.2974941,
+      30.5504681
+     ],
+     [
+      114.29759,
+      30.5505019
+     ],
+     [
+      114.2976639,
+      30.5508967
+     ],
+     [
+      114.2978287,
+      30.5508744
+     ]
+    ]
+   },
+   "properties": {
+    "number": 1,
+    "origin": "司门口黄鹤楼站 B 口",
+    "destination": "得胜桥南口",
+    "metres": 163,
+    "seconds": 130,
+    "nav": "https://uri.amap.com/navigation?from=114.302584,30.547549,%E5%8F%B8%E9%97%A8%E5%8F%A3%E9%BB%84%E9%B9%A4%E6%A5%BC%E7%AB%99%20B%20%E5%8F%A3&to=114.303266,30.548439,%E5%BE%97%E8%83%9C%E6%A1%A5%E5%8D%97%E5%8F%A3&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "向西北步行41米右转，沿青龙巷向东步行61米左转，沿青龙巷向北步行44米右转，沿中华路步行17米左转到达目的地",
+    "checked_utc": "2026-12-27T11:53:05+00:00",
+    "osm_p95_m": 29.0,
+    "osm_max_m": 37.1,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 0,
+    "to_no": 1,
+    "distance_m": 163
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-2",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.2978287,
+      30.5508744
+     ],
+     [
+      114.2980794,
+      30.550831
+     ],
+     [
+      114.2984789,
+      30.5507874
+     ],
+     [
+      114.2989463,
+      30.5507347
+     ],
+     [
+      114.2995016,
+      30.5506638
+     ],
+     [
+      114.3001688,
+      30.5505758
+     ],
+     [
+      114.3002947,
+      30.5505546
+     ],
+     [
+      114.3002996,
+      30.5505886
+     ]
+    ]
+   },
+   "properties": {
+    "number": 2,
+    "origin": "得胜桥南口",
+    "destination": "赵师傅油饼包烧麦",
+    "metres": 242,
+    "seconds": 194,
+    "nav": "https://uri.amap.com/navigation?from=114.303266,30.548439,%E5%BE%97%E8%83%9C%E6%A1%A5%E5%8D%97%E5%8F%A3&to=114.305735,30.548158,%E8%B5%B5%E5%B8%88%E5%82%85%E6%B2%B9%E9%A5%BC%E5%8C%85%E7%83%A7%E9%BA%A6&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿粮道街向东步行242米左转到达目的地",
+    "checked_utc": "2026-12-27T11:54:09+00:00",
+    "osm_p95_m": 5.7,
+    "osm_max_m": 9.1,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 1,
+    "to_no": 2,
+    "distance_m": 242
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-3",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3002996,
+      30.5505886
+     ],
+     [
+      114.3002997,
+      30.5505546
+     ],
+     [
+      114.3009059,
+      30.5504836
+     ],
+     [
+      114.3011576,
+      30.5504442
+     ],
+     [
+      114.3012574,
+      30.5504221
+     ],
+     [
+      114.3014871,
+      30.5503957
+     ],
+     [
+      114.3016429,
+      30.5503745
+     ],
+     [
+      114.3017648,
+      30.5503563
+     ],
+     [
+      114.3025528,
+      30.550225
+     ],
+     [
+      114.3026876,
+      30.5502028
+     ],
+     [
+      114.3031989,
+      30.55012
+     ],
+     [
+      114.3039579,
+      30.5499967
+     ]
+    ]
+   },
+   "properties": {
+    "number": 3,
+    "origin": "赵师傅油饼包烧麦",
+    "destination": "熊太婆原汤水饺",
+    "metres": 356,
+    "seconds": 285,
+    "nav": "https://uri.amap.com/navigation?from=114.305735,30.548158,%E8%B5%B5%E5%B8%88%E5%82%85%E6%B2%B9%E9%A5%BC%E5%8C%85%E7%83%A7%E9%BA%A6&to=114.309400,30.547569,%E7%86%8A%E5%A4%AA%E5%A9%86%E5%8E%9F%E6%B1%A4%E6%B0%B4%E9%A5%BA&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿粮道街向东步行356米到达目的地",
+    "checked_utc": "2026-12-27T11:54:10+00:00",
+    "osm_p95_m": 6.6,
+    "osm_max_m": 9.1,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 2,
+    "to_no": 3,
+    "distance_m": 356
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-4",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3039579,
+      30.5499927
+     ],
+     [
+      114.3042435,
+      30.5499533
+     ],
+     [
+      114.3043344,
+      30.5499401
+     ],
+     [
+      114.3049376,
+      30.5498441
+     ],
+     [
+      114.3051453,
+      30.5498168
+     ],
+     [
+      114.3055568,
+      30.5497601
+     ],
+     [
+      114.3057655,
+      30.5497337
+     ],
+     [
+      114.3057734,
+      30.5497727
+     ]
+    ]
+   },
+   "properties": {
+    "number": 4,
+    "origin": "熊太婆原汤水饺",
+    "destination": "武汉中学校门",
+    "metres": 178,
+    "seconds": 142,
+    "nav": "https://uri.amap.com/navigation?from=114.309400,30.547569,%E7%86%8A%E5%A4%AA%E5%A9%86%E5%8E%9F%E6%B1%A4%E6%B0%B4%E9%A5%BA&to=114.311217,30.547352,%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%AD%A6%E6%A0%A1%E9%97%A8&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿粮道街向东步行178米左转到达目的地",
+    "checked_utc": "2026-12-27T11:54:11+00:00",
+    "osm_p95_m": 1.1,
+    "osm_max_m": 5.6,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 3,
+    "to_no": 4,
+    "distance_m": 178
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-5",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3057734,
+      30.5497727
+     ],
+     [
+      114.3057695,
+      30.5497337
+     ],
+     [
+      114.3062198,
+      30.549668
+     ],
+     [
+      114.3063027,
+      30.5496588
+     ],
+     [
+      114.3067791,
+      30.549589
+     ],
+     [
+      114.3071955,
+      30.5495183
+     ],
+     [
+      114.3078885,
+      30.5494261
+     ]
+    ]
+   },
+   "properties": {
+    "number": 5,
+    "origin": "武汉中学校门",
+    "destination": "元氏三鲜豆皮",
+    "metres": 209,
+    "seconds": 167,
+    "nav": "https://uri.amap.com/navigation?from=114.311217,30.547352,%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%AD%A6%E6%A0%A1%E9%97%A8&to=114.313334,30.547002,%E5%85%83%E6%B0%8F%E4%B8%89%E9%B2%9C%E8%B1%86%E7%9A%AE&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿粮道街向东步行209米到达目的地",
+    "checked_utc": "2026-12-27T11:54:12+00:00",
+    "osm_p95_m": 6.3,
+    "osm_max_m": 6.9,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 4,
+    "to_no": 5,
+    "distance_m": 209
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-6",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3078885,
+      30.5494221
+     ],
+     [
+      114.3081621,
+      30.5493867
+     ],
+     [
+      114.308916,
+      30.5492854
+     ],
+     [
+      114.308916,
+      30.5492814
+     ],
+     [
+      114.3090109,
+      30.5495541
+     ],
+     [
+      114.3090808,
+      30.5497369
+     ],
+     [
+      114.3091676,
+      30.5499617
+     ],
+     [
+      114.3092195,
+      30.5500966
+     ],
+     [
+      114.3092495,
+      30.5501655
+     ],
+     [
+      114.3094441,
+      30.550686
+     ],
+     [
+      114.3094881,
+      30.5509028
+     ],
+     [
+      114.309488,
+      30.5510987
+     ],
+     [
+      114.3093712,
+      30.5515328
+     ],
+     [
+      114.3093232,
+      30.5516708
+     ],
+     [
+      114.3093232,
+      30.5517578
+     ],
+     [
+      114.3093492,
+      30.5518277
+     ],
+     [
+      114.309436,
+      30.5519665
+     ],
+     [
+      114.3097266,
+      30.5523389
+     ],
+     [
+      114.3098913,
+      30.5526765
+     ],
+     [
+      114.3099512,
+      30.5529243
+     ],
+     [
+      114.310047,
+      30.553184
+     ],
+     [
+      114.3096087,
+      30.5532628
+     ]
+    ]
+   },
+   "properties": {
+    "number": 6,
+    "origin": "元氏三鲜豆皮",
+    "destination": "翟雅阁",
+    "metres": 598,
+    "seconds": 478,
+    "nav": "https://uri.amap.com/navigation?from=114.313334,30.547002,%E5%85%83%E6%B0%8F%E4%B8%89%E9%B2%9C%E8%B1%86%E7%9A%AE&to=114.315056,30.550846,%E7%BF%9F%E9%9B%85%E9%98%81&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿粮道街向东步行99米左转，沿云架桥向北步行455米左转，沿昙华林向西步行44米左转到达目的地",
+    "checked_utc": "2026-12-27T11:54:13+00:00",
+    "osm_p95_m": 10.0,
+    "osm_max_m": 11.4,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 5,
+    "to_no": 6,
+    "distance_m": 598
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-7",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3096047,
+      30.5532588
+     ],
+     [
+      114.3096047,
+      30.5532628
+     ],
+     [
+      114.309401,
+      30.5533281
+     ],
+     [
+      114.3092841,
+      30.5533683
+     ],
+     [
+      114.3088248,
+      30.5534641
+     ],
+     [
+      114.3078282,
+      30.5536828
+     ]
+    ]
+   },
+   "properties": {
+    "number": 7,
+    "origin": "翟雅阁",
+    "destination": "昙华林近代教育博物馆",
+    "metres": 177,
+    "seconds": 142,
+    "nav": "https://uri.amap.com/navigation?from=114.315056,30.550846,%E7%BF%9F%E9%9B%85%E9%98%81&to=114.313294,30.551342,%E6%98%99%E5%8D%8E%E6%9E%97%E8%BF%91%E4%BB%A3%E6%95%99%E8%82%B2%E5%8D%9A%E7%89%A9%E9%A6%86&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿昙华林向西步行177米到达目的地",
+    "checked_utc": "2026-12-27T11:54:14+00:00",
+    "osm_p95_m": 4.5,
+    "osm_max_m": 4.7,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 6,
+    "to_no": 7,
+    "distance_m": 177
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-8",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3078232,
+      30.5536828
+     ],
+     [
+      114.3069475,
+      30.5538752
+     ],
+     [
+      114.3064541,
+      30.5539761
+     ],
+     [
+      114.3054655,
+      30.5541947
+     ],
+     [
+      114.3051969,
+      30.5542511
+     ],
+     [
+      114.3046246,
+      30.5543691
+     ],
+     [
+      114.3042821,
+      30.5544956
+     ]
+    ]
+   },
+   "properties": {
+    "number": 8,
+    "origin": "昙华林近代教育博物馆",
+    "destination": "仁济医院旧址",
+    "metres": 349,
+    "seconds": 279,
+    "nav": "https://uri.amap.com/navigation?from=114.313294,30.551342,%E6%98%99%E5%8D%8E%E6%9E%97%E8%BF%91%E4%BB%A3%E6%95%99%E8%82%B2%E5%8D%9A%E7%89%A9%E9%A6%86&to=114.309722,30.552081,%E4%BB%81%E6%B5%8E%E5%8C%BB%E9%99%A2%E6%97%A7%E5%9D%80&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿昙华林向西步行349米到达目的地",
+    "checked_utc": "2026-12-27T11:51:53+00:00",
+    "osm_p95_m": 5.6,
+    "osm_max_m": 5.6,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 7,
+    "to_no": 8,
+    "distance_m": 349
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-9",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3042781,
+      30.5544956
+     ],
+     [
+      114.3039965,
+      30.5546051
+     ],
+     [
+      114.3039395,
+      30.5546312
+     ],
+     [
+      114.3038746,
+      30.5546533
+     ],
+     [
+      114.3035241,
+      30.5547788
+     ],
+     [
+      114.3033633,
+      30.554836
+     ],
+     [
+      114.3033593,
+      30.5548361
+     ]
+    ]
+   },
+   "properties": {
+    "number": 9,
+    "origin": "仁济医院旧址",
+    "destination": "瑞典教区旧址",
+    "metres": 93,
+    "seconds": 74,
+    "nav": "https://uri.amap.com/navigation?from=114.309722,30.552081,%E4%BB%81%E6%B5%8E%E5%8C%BB%E9%99%A2%E6%97%A7%E5%9D%80&to=114.308797,30.552413,%E7%91%9E%E5%85%B8%E6%95%99%E5%8C%BA%E6%97%A7%E5%9D%80&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿昙华林向西北步行93米到达目的地",
+    "checked_utc": "2026-12-27T11:51:51+00:00",
+    "osm_p95_m": 1.4,
+    "osm_max_m": 1.6,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 8,
+    "to_no": 9,
+    "distance_m": 93
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-10",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3033543,
+      30.5548361
+     ],
+     [
+      114.3029259,
+      30.5549707
+     ],
+     [
+      114.3027651,
+      30.55501
+     ],
+     [
+      114.3023886,
+      30.5550846
+     ],
+     [
+      114.3019022,
+      30.5551764
+     ],
+     [
+      114.3016166,
+      30.5552288
+     ],
+     [
+      114.3012181,
+      30.5552994
+     ],
+     [
+      114.3009964,
+      30.5553478
+     ],
+     [
+      114.3009364,
+      30.5553609
+     ],
+     [
+      114.3008405,
+      30.555382
+     ],
+     [
+      114.3007497,
+      30.5554042
+     ]
+    ]
+   },
+   "properties": {
+    "number": 10,
+    "origin": "瑞典教区旧址",
+    "destination": "崇真堂",
+    "metres": 255,
+    "seconds": 204,
+    "nav": "https://uri.amap.com/navigation?from=114.308797,30.552413,%E7%91%9E%E5%85%B8%E6%95%99%E5%8C%BA%E6%97%A7%E5%9D%80&to=114.306182,30.552973,%E5%B4%87%E7%9C%9F%E5%A0%82&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿昙华林向西步行255米到达目的地",
+    "checked_utc": "2026-12-27T11:51:51+00:00",
+    "osm_p95_m": 3.6,
+    "osm_max_m": 3.7,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 9,
+    "to_no": 10,
+    "distance_m": 255
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "leg-11",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      114.3007457,
+      30.5554042
+     ],
+     [
+      114.3007277,
+      30.5554082
+     ],
+     [
+      114.3005419,
+      30.5554435
+     ],
+     [
+      114.3004331,
+      30.5554827
+     ],
+     [
+      114.3002333,
+      30.5556439
+     ],
+     [
+      114.3000905,
+      30.5557051
+     ],
+     [
+      114.2998388,
+      30.5558265
+     ],
+     [
+      114.2997659,
+      30.5558566
+     ]
+    ]
+   },
+   "properties": {
+    "number": 11,
+    "origin": "崇真堂",
+    "destination": "昙华林武胜门站 A 口",
+    "metres": 107,
+    "seconds": 86,
+    "nav": "https://uri.amap.com/navigation?from=114.306182,30.552973,%E5%B4%87%E7%9C%9F%E5%A0%82&to=114.305199,30.553429,%E6%98%99%E5%8D%8E%E6%9E%97%E6%AD%A6%E8%83%9C%E9%97%A8%E7%AB%99%20A%20%E5%8F%A3&mode=walk&src=WuchangWalk&callnative=0",
+    "instructions": "沿昙华林向西北步行107米到达目的地",
+    "checked_utc": "2026-12-27T11:51:52+00:00",
+    "osm_p95_m": 9.8,
+    "osm_max_m": 13.5,
+    "geo_source": "AMap walking API v3 · GCJ-02 → WGS84",
+    "kind": "walking",
+    "from_no": 10,
+    "to_no": 11,
+    "distance_m": 107
+   }
+  }
+ ]
+}

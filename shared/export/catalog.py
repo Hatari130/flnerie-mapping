@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKS = ROOT / "works"
 START = "<!-- selection:start -->"
 END = "<!-- selection:end -->"
-LABELS = {"pdf": "PDF", "png": "PNG", "svg": "SVG", "html": "HTML", "geojson": "GeoJSON"}
+LABELS = {"pdf": "PDF", "png": "PNG", "svg": "SVG", "html": "HTML", "geojson": "GeoJSON", "route": "步行线 PDF", "gpx": "GPX"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 
 
@@ -87,6 +87,11 @@ def check(data):
             require(re.fullmatch(r"[\w.-]+", name), f"Use a single filename in outputs: {name}")
             require((directory / "outputs" / name).is_file(), f"Missing {key(w)}/outputs/{name}")
     picks = data["featured"]
+    if data.get("spotlight") is not None:
+        require(
+            type(data["spotlight"]) is int and data["spotlight"] in picks,
+            "Spotlight must name a featured issue",
+        )
     require(
         0 < len(picks) <= 3 and len(set(picks)) == len(picks) and set(picks) <= issues,
         "Choose 1–3 distinct, published issue numbers",
@@ -130,6 +135,12 @@ def editions(w, prefix, home=False):
 def selection(data):
     table = {w["issue"]: w for w in data["works"]}
     featured = [table[i] for i in data["featured"]]
+    # A standalone feature may follow a pair of maps meant to be compared side by side.
+    spotlight = next((w for w in featured if w["issue"] == data.get("spotlight")), None)
+    if spotlight and len(featured) > 1:
+        featured.remove(spotlight)
+    else:
+        spotlight = None
     covers, links = [], []
     width = min(48, 97 // len(featured))
     for w in featured:
@@ -144,6 +155,20 @@ def selection(data):
     result = '<p align="center">\n' + "\n".join(covers) + "\n</p>"
     if links:
         result += '\n\n<p align="center"><sub>PDF　' + "　·　".join(links) + "</sub></p>"
+    if spotlight:
+        w = spotlight
+        path = "works/" + key(w) + "/"
+        title = f"{w['issue']:02d}　{escape(w['title'])}"
+        result += (
+            f"\n\n## [{title}]({path}README.md)　<sub>{escape(w['city'])} · {escape(w['area'])}</sub>\n\n"
+            + escape(w.get("note", "")) + "\n\n"
+            + f'<p align="center">\n  <a href="{path}README.md"><img width="440" '
+            + f'alt="{title} · {escape(w["style"])} · {scale(w)}" src="{thumbnail(w)}"></a>\n</p>\n\n'
+            + f'<p align="center"><sub>{escape(w.get("paper", ""))}　·　{scale(w)}　·　'
+            + "　·　".join(f'<a href="{path}outputs/{w["files"][ext]}">{LABELS[ext]}</a>'
+                            for ext in ("pdf", "route", "svg", "html") if ext in w["files"])
+            + "</sub></p>"
+        )
     return result
 
 
