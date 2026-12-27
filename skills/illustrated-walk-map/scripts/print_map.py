@@ -4,8 +4,8 @@ import shutil
 import struct
 import sys
 import zlib
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import fitz
 from cartography import DX, DY, H, W
@@ -35,9 +35,7 @@ def png(data, dpi):
         raise ValueError("Unexpected PNG density chunk.")
     m = round(dpi / 0.0254)
     chunk = b"pHYs" + struct.pack(">IIB", m, m, 1)
-    return (
-        data[:33] + struct.pack(">I", 9) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:]
-    )
+    return data[:33] + struct.pack(">I", 9) + chunk + struct.pack(">I", zlib.crc32(chunk)) + data[33:]
 
 
 def pdf(raw, out, qa):
@@ -87,7 +85,7 @@ def export(out, qa):
     art = (out / "walk.svg").read_text(encoding="utf-8")
     font_css = ""
     if qa.get("bar_center_x") and 'id="walk-map"' in art:
-        from wuchang.typeprint import print_sheet
+        from typeprint import print_sheet
 
         with TemporaryDirectory() as cache:
             font_css = print_sheet(art, Path(cache))

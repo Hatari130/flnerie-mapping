@@ -27,13 +27,14 @@
 
 沿十一段步行线取样 1,393 次，至六段 OSM 主街中心线的距离中位数为 3.3 米，第 95 百分位为 8.5 米。地铁 B 口的接驳段参考高德步行轨迹。两份地图的差异不能用作实地定位精度。部分店铺在 OSM 中缺少同名记录，详见[点位依据](guide.md)和[检查结果](outputs/checks.json)。路线未实地踏勘。
 
-## 用同款技能重绘
+## 用同款技能重绘静态地图
+
+下方命令只生成静态地图。上方的路线和交互页面保留为本期原始归档。
 
 安装[街区插画技能](../../../skills/illustrated-walk-map/SKILL.md)及其依赖。以下命令从技能目录运行，使用随附的[街区数据](../../../skills/illustrated-walk-map/assets/wuchang/)和[绘图脚本](../../../skills/illustrated-walk-map/scripts/wuchang/)，无需高德密钥。
 
 ```bash
 python -X utf8 scripts/draw.py --demo-wuchang --out proof/wuchang --print
-python -X utf8 scripts/draw.py --demo-wuchang --show-route --out proof/wuchang-route --print
 ```
 
 印刷原稿使用 Noto Sans SC 和 Artifakt Element。重绘时字体随本机环境变化。另一个街区可参考[区位图、出入口与图例](../../../skills/illustrated-walk-map/references/locator.md)配置本地数据。

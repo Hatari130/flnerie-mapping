@@ -33,3 +33,13 @@
 从司门口黄鹤楼站 B 口出发，沿粮道街过早，转进昙华林看老建筑，走到昙华林武胜门站 A 口。全程约 2.7 公里。
 
 [PDF](wuchang-tanhualin/outputs/tanhualin-a4.pdf) · [步行线 PDF](wuchang-tanhualin/outputs/tanhualin-route-a4.pdf) · [PNG](wuchang-tanhualin/outputs/tanhualin.png) · [SVG](wuchang-tanhualin/outputs/tanhualin.svg) · [HTML](wuchang-tanhualin/outputs/tanhualin.html) · [GeoJSON](wuchang-tanhualin/outputs/walk.geojson) · [GPX](wuchang-tanhualin/outputs/walk.gpx)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)
+
+## [04　山海关路＋郝梦龄路 · 街区插画](hankou-shanhaiguan/README.md)
+
+<a href="hankou-shanhaiguan/README.md"><img src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/04-hankou-shanhaiguan.png?v=695a7c39d106" width="320" alt="04　山海关路＋郝梦龄路 · 街区插画"></a>
+
+**武汉 · 汉口**　街区　/　A4　/　1∶4,000
+
+山海关路的鸡冠饺和汽水包，郝梦龄路的花店与咖啡馆。十个编号，把两条街的日常和老建筑放在同一张图上。
+
+[PDF](hankou-shanhaiguan/outputs/shanhaiguan-a4.pdf) · [PNG](hankou-shanhaiguan/outputs/shanhaiguan.png) · [SVG](hankou-shanhaiguan/outputs/shanhaiguan.svg)　·　[使用同款技能](../../skills/illustrated-walk-map/SKILL.md)

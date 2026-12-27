@@ -19,15 +19,15 @@
 
 <p align="center"><sub>PDF　<a href="works/01-walking/hankou-risograph/outputs/C3_hankou_risograph_A4.pdf">01 汉口孔版</a>　·　<a href="works/01-walking/hankou-illustrated/outputs/hankou_schematic_guide_v5_A4.pdf">02 汉口插画</a></sub></p>
 
-## [03　昙华林＋粮道街](works/01-walking/wuchang-tanhualin/README.md)　<sub>武汉 · 武昌</sub>
+## [04　山海关路＋郝梦龄路](works/01-walking/hankou-shanhaiguan/README.md)　<sub>武汉 · 汉口</sub>
 
-从司门口黄鹤楼站 B 口出发，沿粮道街过早，转进昙华林看老建筑，走到昙华林武胜门站 A 口。全程约 2.7 公里。
+山海关路的鸡冠饺和汽水包，郝梦龄路的花店与咖啡馆。十个编号，把两条街的日常和老建筑放在同一张图上。
 
 <p align="center">
-  <a href="works/01-walking/wuchang-tanhualin/README.md"><img width="440" alt="03　昙华林＋粮道街 · 街区插画 · 1∶7,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/03-wuchang-tanhualin.png?v=430c03ffd9bb"></a>
+  <a href="works/01-walking/hankou-shanhaiguan/README.md"><img width="440" alt="04　山海关路＋郝梦龄路 · 街区插画 · 1∶4,000" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/assets/gallery/04-hankou-shanhaiguan.png?v=695a7c39d106"></a>
 </p>
 
-<p align="center"><sub>A4　·　1∶7,000　·　<a href="works/01-walking/wuchang-tanhualin/outputs/tanhualin-a4.pdf">PDF</a>　·　<a href="works/01-walking/wuchang-tanhualin/outputs/tanhualin-route-a4.pdf">步行线 PDF</a>　·　<a href="works/01-walking/wuchang-tanhualin/outputs/tanhualin.svg">SVG</a>　·　<a href="works/01-walking/wuchang-tanhualin/outputs/tanhualin.html">HTML</a></sub></p>
+<p align="center"><sub>A4　·　1∶4,000　·　<a href="works/01-walking/hankou-shanhaiguan/outputs/shanhaiguan-a4.pdf">PDF</a>　·　<a href="works/01-walking/hankou-shanhaiguan/outputs/shanhaiguan.svg">SVG</a></sub></p>
 
 <!-- selection:end -->
 
@@ -35,9 +35,9 @@
 
 **[双色孔版](skills/risograph-walk-map/SKILL.md)**　用两种油墨表现街廓、公共空间和步行路线。适合从一片街区的整体轮廓读起。
 
-**[街区插画](skills/illustrated-walk-map/SKILL.md)**　用白色街巷、建筑小图和双语索引，画一段走得完的路。内置汉口沿江、武昌老城两套离线样例，可加武汉三镇区位图。
+**[街区插画](skills/illustrated-walk-map/SKILL.md)**　用当地街网、建筑小像和双语索引绘制静态 A4 地图。可从[12 种通用建筑](skills/illustrated-walk-map/assets/facades.svg)里选出沿街店铺、拱廊和钟楼，按城市调整屋顶、门窗与配色。
 
-[安装指南](skills/README.md)　·　[选择技能](SKILL.md)　·　[收录新图](references/publishing.md)
+[插画技能 ZIP](assets/downloads/illustrated-walk-map.zip)　·　[通用建筑 ZIP](assets/downloads/street-fronts.zip)　·　[安装指南](skills/README.md)　·　[选择技能](SKILL.md)　·　[收录新图](references/publishing.md)
 
 ---
 

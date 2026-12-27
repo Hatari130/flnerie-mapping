@@ -1,0 +1,93 @@
+{
+ "origin_wgs84": [
+  114.301731,
+  30.6062308
+ ],
+ "paper_origin": [
+  480,
+  1100
+ ],
+ "frame": [
+  60,
+  204,
+  1180,
+  1313
+ ],
+ "scale": 4000,
+ "north": -40,
+ "bar_m": 150,
+ "offset": 0,
+ "title": "山海关路＋郝梦龄路",
+ "locator_layout": {
+  "origin": [
+   136,
+   104.5
+  ],
+  "labels": [
+   [
+    "汉口",
+    91,
+    42,
+    "town"
+   ],
+   [
+    "汉阳",
+    40,
+    138,
+    "town"
+   ],
+   [
+    "武昌",
+    159,
+    138,
+    "town"
+   ],
+   [
+    "长江",
+    143,
+    61.5,
+    "river",
+    -59
+   ],
+   [
+    "汉江",
+    44,
+    61,
+    "tributary",
+    17
+   ],
+   [
+    "东湖",
+    239,
+    98,
+    "lake"
+   ]
+  ]
+ },
+ "symbols": {
+  "school": "wh-school",
+  "shop": "wh-bookshop",
+  "li": "wh-jiguanjiao-shop",
+  "bao": "wh-qishuibao",
+  "corner": "wh-brick-corner",
+  "consulate": "wh-consulate",
+  "florist": "wh-florist",
+  "coffee": "wh-cafe",
+  "office": "wh-baban",
+  "headquarters": "wh-new-fourth-army",
+  "quay": "wh-xintiandi",
+  "dumplings": "wh-jiguanjiao",
+  "tabby": "wh-breakfast-cat",
+  "bike": "wh-bicycle",
+  "bouquet": "wh-bouquet",
+  "lantern": "wh-lantern",
+  "books": "wh-books"
+ },
+ "signs": {
+  "school": "武汉市第二中学",
+  "shop": "顶 好 书 店",
+  "li": "李记鸡冠饺",
+  "florist": "Thanks Nature",
+  "coffee": "在 这  •  COFFEE"
+ }
+}

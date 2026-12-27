@@ -12,7 +12,12 @@
 
 矢量图标原件随[独立技能](../skills/illustrated-walk-map/SKILL.md)分发。按图册内的组名调用，新增图标的方法见[图面与校样](../skills/illustrated-walk-map/references/design.md)。
 
-[20 个街区图标](../skills/illustrated-walk-map/assets/icons.svg)　·　[8 个江南图标](../skills/illustrated-walk-map/assets/jiangnan.svg)
+[12 种通用建筑与 8 套配色](../skills/illustrated-walk-map/assets/facades.svg)　·　[20 个街区图标](../skills/illustrated-walk-map/assets/icons.svg)　·　[8 个江南图标](../skills/illustrated-walk-map/assets/jiangnan.svg)　·　[17 个武汉街景图形](../skills/illustrated-walk-map/assets/wuhan.svg)
+
+<a href="../skills/illustrated-walk-map/assets/facades.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/facades.svg?v=7d9d26fe38a4" alt="12 种通用街角建筑和 8 套配色"></a>
+<a href="../skills/illustrated-walk-map/assets/wuhan.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/wuhan.svg?v=98ac9375c289" alt="武汉街景与小吃图册"></a>
+
+[下载独立建筑素材包](downloads/street-fronts.zip)　·　[自定义建筑与批量出图](../skills/illustrated-walk-map/references/components.md)
 
 <a href="../skills/illustrated-walk-map/assets/icons.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/icons.svg?v=e56d5c344c88" alt="街区图标图册"></a>
 <a href="../skills/illustrated-walk-map/assets/jiangnan.svg"><img width="48%" valign="top" src="https://cdn.jsdelivr.net/gh/Hatari130/flnerie-mapping@main/skills/illustrated-walk-map/assets/jiangnan.svg?v=e1ca48261064" alt="江南图标图册"></a>

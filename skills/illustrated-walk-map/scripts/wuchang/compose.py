@@ -3,15 +3,16 @@
 import math
 from xml.etree import ElementTree as ET
 
-import miniatures as minis
-from base import compass, disc, metro, sign, streetlines, title, walk
-from city_locator import credit, load_context, render
-from geo import gll, name, rawcoords
-from hills import scenic
-from ink import B, I, P, cat, f, g, layer, move, rect, stroke, svg_open, txt, use
-from layout import HEIGHT, WIDTH, anchors, legs, pg, stops
+from ink import B, I, P, cat, f, g, layer, move, rect, svg_open, txt, use
+from plate import HEIGHT, WIDTH, gll
 from shapely.geometry import Point
 
+from . import miniatures as minis
+from .base import compass, disc, metro, sign, streetlines, title
+from .hills import scenic
+from .layout import anchors, page, pg, stops
+
+name = page.name
 STEM = "昙华林＋粮道街"
 RADIUS = 20.8
 ART = {
@@ -64,109 +65,15 @@ def landmarks():
     return layer("buildings", "沿街小像 · 非等比例", parts)
 
 
-MAP_OFFSET = 36
-DIRECTORY_OFFSET = 24
-# Align the top of the inset with the first index disc and the last
-# transport label with the last index baseline, in both route states.
-INDEX_Y = 1360
-INDEX_PITCH = 69
-LOCATOR_X, LOCATOR_Y = 63, INDEX_Y - 19
-KEY_ROW = INDEX_Y + 4 * INDEX_PITCH
-EXIT_ROWS = (KEY_ROW - 112, KEY_ROW - 56)
+MAP_OFFSET = page.spec["offset"]
 
 
-def map_key(show=False):
-    # Only symbols used in the walking map. The city locator is a separate map.
-    def row(y, icon, zh, en, ident, attrs="", pos=(106, 149), size=(22.4, 17.35)):
-        return g(
-            [
-                move(icon, pos[0], 1),
-                txt(pos[1], 0, zh, size[0], I, 645, "start", 0.35),
-                txt(pos[1], 22, en, size[1], I, 480, "start", 0.04, True),
-            ],
-            f"translate(0 {y})",
-            key=ident,
-            meta=zh,
-            attrs=attrs,
-        )
-
-    entries = []
-    for n, label, y in [(0, "Start", EXIT_ROWS[0]), (11, "Finish", EXIT_ROWS[1])]:
-        a = stops[n]
-        attr = f'class="exit-key" data-stop="{n}" data-poi="{a["id"]}"'
-        entries.append(
-            row(
-                y,
-                move(metro(), 0, 0, 1.13),
-                a["zh"],
-                label + "  ·  Metro Line 5",
-                "exit-key-" + str(n),
-                attr,
-            )
-        )
-
-    def visible(on):
-        return 'style="display:' + ("inline" if on else "none") + '"'
-
-    rail = stroke("M-26 0H26", "#648E8C", 5.75) + stroke(
-        "M-26 0H26", "#F8EFDB", 2.81, 'stroke-dasharray="8 6.25" stroke-linecap="butt"'
+def keys():
+    return page.directory(
+        disc,
+        [(0, move(metro(), 0, 0, 1.13)), (11, move(metro(), 0, 0, 1.13))],
+        ("京广铁路", "Beijing–Guangzhou Railway", "#648E8C", "#F8EFDB"),
     )
-    entries.append(
-        row(KEY_ROW, rail, "京广铁路", "Beijing–Guangzhou Railway", "key-rail", visible(not show))
-    )
-    symbol = stroke("M-17.5 0H17.5", "#D7623C", 5.6, 'stroke-dasharray="3.8 6.6"')
-    entries.append(
-        g(
-            [
-                row(
-                    KEY_ROW,
-                    move(rail, 0, 0, 0.78),
-                    "京广铁路",
-                    "Railway",
-                    "rail-compact",
-                    pos=(94, 129),
-                    size=(20.7, 16.8),
-                ),
-                row(
-                    KEY_ROW,
-                    symbol,
-                    "步行路线",
-                    "Walking route",
-                    "walk-compact",
-                    pos=(253, 284),
-                    size=(20.7, 16.8),
-                ),
-            ],
-            key="key-routed",
-            attrs=visible(show),
-        )
-    )
-    return g(entries, key="map-key", meta="地铁口、步行线与铁路")
-
-
-def keys(show=False):
-    city = load_context("wuhan")
-    inset, _ = render(city, [gll(p) for leg in legs for p in rawcoords(leg)])
-    context = move(inset, LOCATOR_X, LOCATOR_Y, key="locator-block")
-    out = [context, map_key(show)]
-    for a in stops[1:-1]:
-        n = a["n"]
-        x = 440 if n <= 5 else 843
-        y = INDEX_Y + INDEX_PITCH * ((n - 1) % 5)
-        out.append(
-            g(
-                [
-                    disc(n, x, y + 1, 20.25),
-                    txt(x + 38, y, a["zh"], 22.5, I, 645, "start", 0.3),
-                    txt(x + 38, y + 22, a["en"], 17.55, I, 480, "start", 0.02, True),
-                ],
-                key=f"index-{n:02d}",
-                meta=a["zh"],
-                attrs=f'class="index" data-stop="{n}"',
-            )
-        )
-    out.append(move(credit(city), 881, 1719 - DIRECTORY_OFFSET, key="page-credit"))
-    return layer("directory", "图例与中英索引", out)
 
 
 # Placement seeds choose a stretch of road. Type is snapped to its actual direction.
@@ -281,12 +188,12 @@ def local_color():
     )
 
 
-def build(show=False):
+def build():
     svg = cat(
         [
             svg_open(WIDTH, HEIGHT, mm=True),
             '<title id="map-title">昙华林＋粮道街 · 武昌漫游</title>',
-            '<desc id="map-description">从司门口黄鹤楼地铁站 B 口经粮道街、云架桥到昙华林武胜门站 A 口，十个街边停留点。店址以圆标为准，零散的咖啡杯和小吃图案仅作装饰。左下角是上北下南的武汉三镇区位图，橙红色圆点标出武昌长江东岸的昙华林和粮道街。高德步行与 OpenStreetMap 路网交叉核对。© OpenStreetMap contributors</desc>',
+            '<desc id="map-description">武昌昙华林与粮道街。十个编号与索引对应。圆心标记街边位置，插画仅作示意。左下武汉区位图上北下南。高德点位与 OpenStreetMap 路网对照。© OpenStreetMap contributors</desc>',
             '<defs><clipPath id="hills-clip"><rect x="60" y="980" width="1118" height="328"/></clipPath>',
             minis.symbols(),
             "</defs>",
@@ -294,7 +201,6 @@ def build(show=False):
             move(
                 [
                     streetlines(),
-                    walk(show),
                     labels(),
                     scenic(),
                     local_color(),
@@ -308,7 +214,7 @@ def build(show=False):
             ),
             title(),
             compass(),
-            move(keys(show), 0, DIRECTORY_OFFSET, key="map-footer"),
+            keys(),
             "</svg>",
         ]
     )

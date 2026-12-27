@@ -69,9 +69,7 @@ def rect(x, y, w, h, fill, rx=0, ex=""):
 
 def dot(x, y, r, fill, ex=""):
     return (
-        f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{fill}"'
-        + (f" {ex}" if ex else "")
-        + "/>"
+        f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{fill}"' + (f" {ex}" if ex else "") + "/>"
     )
 
 
@@ -133,7 +131,7 @@ def imported():
         ("icons", ("tree", "cup", "iced", "soda", "doupi", "noodles", "bird")),
         ("jiangnan", ("osmanthus",)),
     ]:
-        doc = xml.parse(Path(__file__).resolve().parents[2] / "assets" / (fn + ".svg"))
+        doc = xml.parse(Path(__file__).resolve().parents[1] / "assets" / (fn + ".svg"))
         for name in names:
             node = doc.find('.//*[@id="' + name + '"]')
             if node is not None:

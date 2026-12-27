@@ -1,10 +1,13 @@
 """Small editable SVG elements. Placement units are 1240 × 1754 per A4 sheet."""
 
+import re
 from html import escape
-from math import atan2, cos, degrees, hypot, radians, sin
+from math import atan2, cos, degrees, hypot, isfinite, radians, sin
+from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from cartography import ASSETS, DY, W
+from facades import KEY, STYLES, make
 
 PAPER, WHITE, INK, TEAL = "#A6D5DB", "#F9FBFA", "#2E4B53", "#009EAC"
 WATER = "#378FB4"
@@ -12,9 +15,13 @@ NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", NS)
 ICONS = {
     g.get("id"): g
-    for sheet in ("icons.svg", "jiangnan.svg")
+    for sheet in ("icons.svg", "jiangnan.svg", "wuhan.svg")
     for g in ET.parse(ASSETS / sheet).getroot().find("{*}defs")
 }
+ICONS.update({key: ET.fromstring(make(key)) for key in STYLES})
+for symbol in ICONS.values():
+    for sign_tag in symbol.findall(".//*[@data-sign]"):
+        sign_tag.text = "{{sign}}"
 GAP = 1 / DY
 
 
@@ -28,12 +35,15 @@ def group(content, attrs=""):
 
 def layer(name, content, attrs=""):
     return (
-        group(content, f'id="{name}" inkscape:groupmode="layer" inkscape:label="{name}" {attrs}') + "\n"
+        group(content, f'id="{name}" inkscape:groupmode="layer" inkscape:label="{name}" {attrs}')
+        + "\n"
     )
 
 
 def at(x, y, content, k=1, a=0, attrs=""):
-    return group(content, f'transform="translate({n(x)} {n(y)}) rotate({n(a)}) scale({n(k)})" {attrs}')
+    return group(
+        content, f'transform="translate({n(x)} {n(y)}) rotate({n(a)}) scale({n(k)})" {attrs}'
+    )
 
 
 def width(s, sz, spacing=0):
@@ -70,15 +80,111 @@ def icon(key, x, y, k=1, angle=0, sign=""):
         return at(
             x,
             y,
-            circle(0, 0, 15.9, WHITE) + circle(0, 0, 13.5, "#338473") + text(0, 6, "M", 18, 900, WHITE),
+            circle(0, 0, 15.9, WHITE)
+            + circle(0, 0, 13.5, "#338473")
+            + text(0, 6, "M", 18, 900, WHITE),
             k,
         )
-    if key not in ICONS:
-        raise ValueError(f"Unknown icon {key!r}. See assets/icons.svg.")
-    symbol = ICONS[key]
-    xml = "".join(ET.tostring(el, encoding="unicode") for el in symbol)
-    xml = xml.replace(' xmlns="' + NS + '"', "").replace("{{sign}}", escape(str(sign)))
-    return at(x, y, xml, k, angle, attrs=f'class="icon" data-icon="{key}"')
+    return at(x, y, symbol_body(key, sign), k, angle, attrs=f'class="icon" data-icon="{key}"')
+
+
+def symbol_body(key, sign="", library=ICONS):
+    if key not in library:
+        raise ValueError(f"Unknown icon {key!r}. Check the SVG sheets or local project icons.")
+    xml = "".join(ET.tostring(el, encoding="unicode") for el in library[key])
+    return xml.replace(' xmlns="' + NS + '"', "").replace("{{sign}}", escape(str(sign)))
+
+
+def local_icon(key, path):
+    """Read an isolated vector icon. Its viewBox bottom centre is the pavement anchor."""
+    root = ET.parse(path).getroot()
+    if root.tag.split("}")[-1] != "svg":
+        raise ValueError("A local icon must have an SVG root.")
+    x, y, w, h = map(float, root.get("viewBox", "").replace(",", " ").split())
+    if not (w > 0 and h > 0 and all(isfinite(q) for q in (x, y, w, h))):
+        raise ValueError("Use a finite, positive SVG viewBox.")
+    for elem in root.iter():
+        if elem.tag.split("}")[-1] not in (
+            "svg",
+            "g",
+            "path",
+            "rect",
+            "circle",
+            "ellipse",
+            "line",
+            "polygon",
+            "polyline",
+            "text",
+            "tspan",
+            "desc",
+            "title",
+        ):
+            raise ValueError("Provide a flat local SVG with paths, basic shapes and text.")
+        for attr, value in elem.attrib.items():
+            name = attr.split("}")[-1].lower()
+            if (
+                name.startswith("on")
+                or name in ("href", "style", "src")
+                or re.search(r"url\s*\(", value, re.I)
+            ):
+                raise ValueError(
+                    "Use only inline geometry and presentation attributes in local icons."
+                )
+        elem.attrib.pop("id", None)
+        if elem.get("data-sign") is not None:
+            elem.text = "{{sign}}"
+    group_node = ET.Element("g", {"id": key, "data-box": f"{w} {h} {-h}"})
+    attrs = {
+        k: v
+        for k, v in root.attrib.items()
+        if k not in ("width", "height", "x", "y", "viewBox", "preserveAspectRatio", "transform")
+    }
+    attrs["transform"] = f"translate({-x - w / 2:g} {-y - h:g}) " + root.get("transform", "")
+    content = ET.SubElement(group_node, "g", attrs)
+    content.extend(list(root))
+    return group_node
+
+
+class Symbols:
+    """Cache one vector definition per shape and sign on this sheet, never across maps."""
+
+    def __init__(self, cfg=None, base=Path(".")):
+        self.keys = {}
+        self.groups = []
+        self.library = dict(ICONS)
+        cfg = cfg or {}
+        for section in ("facades", "icon_files"):
+            for name, opt in cfg.get(section, {}).items():
+                if not KEY.fullmatch(name) or name in self.library or name == "subway":
+                    raise ValueError(f"Choose a unique, SVG-safe icon id for {name}.")
+                self.library[name] = (
+                    ET.fromstring(make(name, opt))
+                    if section == "facades"
+                    else local_icon(name, base / opt)
+                )
+        self.signed = {
+            k for k, el in self.library.items() if any("{{sign}}" in t for t in el.itertext())
+        }
+
+    def place(self, key, x, y, k=1, angle=0, sign=""):
+        if key == "subway":
+            return icon(key, x, y, k, angle)
+        pair = (key, str(sign) if key in self.signed else "")
+        if pair not in self.keys:
+            ident = f"symbol-{key}-{len(self.groups) + 1}"
+            self.keys[pair] = ident
+            self.groups.append(group(symbol_body(key, sign, self.library), f'id="{ident}"'))
+        return at(
+            x,
+            y,
+            f'<use xlink:href="#{self.keys[pair]}"/>',
+            k,
+            angle,
+            attrs=f'class="icon" data-icon="{key}"',
+        )
+
+    def defs(self):
+        return "<defs>" + "".join(self.groups) + "</defs>" if self.groups else ""
 
 
 def instruments(page):
@@ -154,9 +260,9 @@ def collides(a, b, pad=3):
     return a[0] < b[2] + pad and a[2] > b[0] - pad and a[1] < b[3] + pad and a[3] > b[1] - pad
 
 
-def markers(points, qa):
+def markers(points, qa, place=icon, library=ICONS):
     """Fix all marker centres before placing signs or finding clear spots for illustrations."""
-    reserved, signs, badges, art, gaps = [], [], [], [], []
+    reserved, signs, badges, art = [], [], [], []
     for i, p in enumerate(points):
         x, y = p["xy"]
         metro = p["kind"] == "metro"
@@ -165,7 +271,7 @@ def markers(points, qa):
         if any(collides(box, b, 0) for b in reserved):
             qa["warnings"].append(p["name"] + " · markers may overlap. Reframe or split the sheet.")
         reserved.append(box)
-        mark = icon("subway", x, y, 1.12) if metro else badge(x, y, p["stop_no"])
+        mark = place("subway", x, y, 1.12) if metro else badge(x, y, p["stop_no"])
         role = f'id="metro-{i}"' if metro else f'id="stop-{p["stop_no"]}" data-stop="{p["stop_no"]}"'
         lon, lat = p["ll"]
         label = escape(p["name"])
@@ -188,18 +294,19 @@ def markers(points, qa):
             qa["warnings"].append(p["name"] + " · caption omitted to keep markers clear")
             continue
         reserved.append(box)
-        sign = rect(-w / 2, 0, w, 23, INK) + text(0, 17, p["name"], 16, 630, WHITE, space=2, limit=w - 9)
+        sign = rect(-w / 2, 0, w, 23, INK) + text(
+            0, 17, p["name"], 16, 630, WHITE, space=2, limit=w - 9
+        )
         sign += text(0, 41, en, 14, 620, space=0.15, limit=w + 24)
         signs.append(at(x, top, sign, attrs=f'class="caption" data-point="{i}"'))
-        gaps.append(f"M{n(box[0] - 2)} {n(top)}h{n(size + 4)}v{n(box[3] - top)}h-{n(size + 4)}Z")
     for p in points:
         key = p.get("icon")
         if not key:
             continue
-        if key not in ICONS:
+        if key not in library:
             raise ValueError(f"Unrecognized landmark icon {key}")
         x, y = p["xy"]
-        w, h, t = map(float, ICONS[key].get("data-box").split())
+        w, h, t = map(float, library[key].get("data-box").split())
         if p.get("art"):
             tries = [p["art"]]
         else:
@@ -228,12 +335,8 @@ def markers(points, qa):
             if bad:
                 qa["warnings"].append(p["name"] + " · inspect custom illustration offset")
             reserved.append(box)
-            art.append(icon(key, u, v, k, sign=p.get("sign", "")))
+            art.append(place(key, u, v, k, sign=p.get("sign", "")))
             break
         else:
             qa["warnings"].append(p["name"] + " · no clear illustration slot, kept marker and index")
-    clip = (
-        '<defs><clipPath id="route-space"><path clip-rule="evenodd" '
-        f'd="M0 148H{W}V1290H0Z' + "".join(gaps) + '"/></clipPath></defs>'
-    )
-    return layer("illustrations", art) + layer("markers", badges) + layer("captions", signs), clip
+    return layer("illustrations", art) + layer("markers", badges) + layer("captions", signs)

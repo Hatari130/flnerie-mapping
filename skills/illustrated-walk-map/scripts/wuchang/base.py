@@ -2,8 +2,6 @@
 
 import math
 
-from geo import D as DATADIR
-from geo import gxy, load, name, road
 from ink import (
     I,
     M,
@@ -16,13 +14,17 @@ from ink import (
     move,
     p,
     path_d,
-    points_d,
     rect,
     stroke,
     txt,
 )
-from layout import NORTH, UNIT, WIDTH, pg, sheet, t, trace
+from plate import WIDTH
 from shapely.geometry import LineString, Point, box
+
+from .layout import page, pg
+
+name, road = page.name, page.osm
+NORTH, UNIT, t = page.spec["north"], page.unit, page.t
 
 # Corrections for graphic selection without moved or invented street links.
 # Minor parallel vehicle lanes on Minzhu Rd merge into a single white ribbon at print scale.
@@ -158,19 +160,7 @@ def streetlines():
                 f'id="way-{i}" data-name="{name(i)}" data-osm="{i}" stroke-linecap="butt"',
             )
         )
-    approach = load(DATADIR / "north-access.json")["step"]["polyline"].split(";")
-    parts.append(
-        stroke(
-            points_d([sheet(gxy(c)) for c in approach]),
-            P,
-            10.5,
-            'id="wushengmen-north-footway" data-source="AMap"',
-        )
-    )
-    # The connection from Exit B is absent in OSM. AMap routes via this exact short leg.
-    pts = list(trace[0].coords)
-    parts.append(stroke(points_d(pts[:2]), P, 14, 'id="entry-b-access" data-source="AMap"'))
-    return layer("streets", "街巷 · OpenStreetMap 与高德地铁接驳线", parts)
+    return layer("streets", "街巷 · OpenStreetMap", parts)
 
 
 def sign(x, y, r, cn, en, w, key, esz=14.5, fs=16.4):
@@ -243,23 +233,5 @@ def title():
     a = [
         move(letters, 0, 0, 1.81, key="title-zh"),
         txt(0, 94, "TANHUALIN   +   LIANGDAO ST.", 20.8, "#fff", 820, "start", 2.15, True),
-        txt(558, 94, "2.7 km", 21.1, "#fff", 680, "end", 0.45, True),
     ]
     return layer("title", "昙华林＋粮道街", move(a, 55, 43, key="wordmark"))
-
-
-def walk(show=False):
-    return layer(
-        "walk",
-        "步行路线 · 高德 11 段",
-        [
-            stroke(
-                path_d(l),
-                "#D7623C",
-                5.6,
-                f'stroke-dasharray="3.8 9" id="leg-{i:02d}" data-leg="{i}"',
-            )
-            for i, l in enumerate(trace)
-        ],
-        'style="display:' + ("inline" if show else "none") + '"',
-    )

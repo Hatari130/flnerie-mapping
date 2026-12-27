@@ -3,7 +3,7 @@
 import math
 
 from ink import C, W, dot, g, layer, move, p, path_d, rect, stroke, txt, use
-from layout import pg
+from .layout import pg
 from shapely.geometry import Point, box
 from shapely.ops import linemerge
 

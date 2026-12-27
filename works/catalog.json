@@ -60,7 +60,7 @@
   "featured": [
     1,
     2,
-    3
+    4
   ],
   "works": [
     {
@@ -128,7 +128,27 @@
         "gpx": "walk.gpx"
       },
       "caption": "武昌街巷"
+    },
+    {
+      "issue": 4,
+      "slug": "hankou-shanhaiguan",
+      "series": "01-walking",
+      "title": "山海关路＋郝梦龄路",
+      "city": "武汉",
+      "area": "汉口",
+      "style": "街区插画",
+      "extent": "街区",
+      "scale": 4000,
+      "paper": "A4",
+      "skill": "illustrated-walk-map",
+      "note": "山海关路的鸡冠饺和汽水包，郝梦龄路的花店与咖啡馆。十个编号，把两条街的日常和老建筑放在同一张图上。",
+      "files": {
+        "pdf": "shanhaiguan-a4.pdf",
+        "png": "shanhaiguan.png",
+        "svg": "shanhaiguan.svg"
+      },
+      "caption": "汉口街角"
     }
   ],
-  "spotlight": 3
+  "spotlight": 4
 }

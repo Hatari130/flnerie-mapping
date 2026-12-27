@@ -5,10 +5,10 @@ from math import isfinite
 from pathlib import Path
 
 from cartography import ASSETS, lonlat, read
+from ink import B, I, P, cat, dot, f, g, move, p, rect, stroke, svg_open, txt
 from pyproj import CRS, Transformer
 from shapely.geometry import shape
 from shapely.ops import transform
-from wuchang.ink import B, I, P, cat, dot, f, g, move, p, rect, stroke, svg_open, txt
 
 W, H = 326, 149
 WATER, LAKE, CORAL = "#347F9C", "#72B4C5", "#D95330"
@@ -27,7 +27,7 @@ def load_context(spec, base=Path(".")):
 
 
 def curved(geo, tolerance, project):
-    """Round the simplified water silhouette without smoothing the walking geometry."""
+    """Round the simplified water silhouette without changing the POI coordinates."""
     closed = geo.geom_type == "Polygon"
     data = geo.simplify(tolerance, preserve_topology=True)
     pts = [project(*pair) for pair in (data.exterior.coords if closed else data.coords)]
@@ -53,7 +53,7 @@ def fade(ident, coords, stops):
 
 
 def render(ctx, coordinates):
-    """Locate the centre of the route's metric bounds. Points are the fallback for an untraced walk."""
+    """Use the metric bounding box of the numbered POIs, independently of metro exits."""
     layout = ctx["layout"]
     lng, lat = lonlat(layout["center"])
     ox, oy = map(float, layout.get("origin", (W / 2, H / 2)))
@@ -70,13 +70,13 @@ def render(ctx, coordinates):
 
     points = [xy(*lonlat(pair)) for pair in coordinates]
     if not points:
-        raise ValueError("A locator needs a walk or verified landmark coordinates.")
+        raise ValueError("A locator needs verified landmark coordinates.")
     a, b = ((max(col) + min(col)) / 2 for col in zip(*points))
     cx, cy = project(a, b)
     lon, lat = ll(a, b)
     if not (12 < cx < W - 12 and 12 < cy < H - 12):
         raise ValueError(
-            "Walk is outside the locator. Change the city extent instead of moving the dot."
+            "The district is outside the locator. Change the city extent instead of moving the dot."
         )
     layers = []
     for feature in ctx["features"]:
@@ -152,7 +152,7 @@ def render(ctx, coordinates):
         )
     )
     city = layout["city"]
-    label = escape(city + "区位图，上北下南。红点表示本次步行街区。")
+    label = escape(city + "区位图，上北下南。红点表示所绘街区。")
     svg = g(
         fields,
         key="city-locator",
@@ -201,7 +201,7 @@ def standalone(ctx, inset, attribution="© OpenStreetMap contributors"):
         [
             root,
             '<title id="map-title">' + escape(ctx["layout"]["city"]) + " · 街区位置</title>",
-            '<desc id="map-description">上北下南，红点表示本次步行街区。</desc>',
+            '<desc id="map-description">上北下南，红点表示所绘街区。</desc>',
             rect(0, 0, w, h, B),
             move(inset, 16, 16),
             move(credit(ctx, attribution), 16 + W - 296, 16 + H + 24),

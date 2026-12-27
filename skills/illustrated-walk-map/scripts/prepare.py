@@ -19,22 +19,14 @@ def feature(typ, coords, kind, **props):
     }
 
 
-def amap_features(places, route=None):
-    """Maintain route order even when a POI search file is in a different order."""
-    table = {p["input_name"]: p for p in places["pois"]}
-    if len(table) != len(places["pois"]):
-        raise ValueError("Disambiguate duplicate input_name values before matching routes.")
-    legs = route["legs"] if route else []
-    order = [p["from"] for p in legs] + [legs[-1]["to"]] if legs else list(table)
-    if (
-        len(order) != len(table)
-        or set(order) != set(table)
-        or any(leg["to"] != order[i + 1] for i, leg in enumerate(legs))
-    ):
-        raise ValueError("Walking legs and POI names do not form a continuous itinerary.")
+def amap_features(places):
+    """Read reviewed POIs in index order. Assign each number once, regardless of metro points."""
+    landmarks = places["pois"]
+    if len({p["input_name"] for p in landmarks}) != len(landmarks):
+        raise ValueError("Disambiguate duplicate landmark names.")
     result = []
-    for index, p in enumerate([table[key] for key in order] + places.get("metros", [])):
-        metro = index >= len(order)
+    for index, p in enumerate(landmarks + places.get("metros", [])):
+        metro = index >= len(landmarks)
         if "lng_gcj02" in p and "lat_gcj02" in p:
             ll = gcj02_to_wgs84_exact(*lonlat([p["lng_gcj02"], p["lat_gcj02"]]))
         else:
@@ -45,28 +37,12 @@ def amap_features(places, route=None):
             "source": "高德地图",
             "source_review_flag": p.get("needs_review", p.get("confidence", 0) < 0.9),
         }
+        for k in ("name_en", "icon", "sign", "caption", "art", "amap_id", "feature_type"):
+            if k in p:
+                props[k] = p[k]
         if not metro:
             props["stop_no"] = index + 1
         result.append(feature("Point", ll, "metro" if metro else "landmark", **props))
-    for j, leg in enumerate(legs, 1):
-        if leg.get("coords_wgs84"):
-            line = [lonlat(p) for p in leg["coords_wgs84"]]
-        elif leg.get("coords_gcj02"):
-            line = [gcj02_to_wgs84_exact(*lonlat(p)) for p in leg["coords_gcj02"]]
-        else:
-            raise ValueError(f"No walk geometry for leg {j}. Provide a polyline or omit the route.")
-        result.append(
-            feature(
-                "LineString",
-                line,
-                "walking",
-                from_no=j,
-                to_no=j + 1,
-                source="高德地图",
-                distance_m=leg.get("distance_m"),
-                name=leg["from"] + " → " + leg["to"],
-            )
-        )
     return result
 
 
@@ -106,6 +82,8 @@ def osm_features(path, page, kind, include, extra_ids=()):
     matched = set()
     for f in raw["features"]:
         attrs = f["properties"]
+        if kind == "water" and attrs.get("kind") not in (None, "water"):
+            continue
         name = attrs.get("name") or attrs.get("name:zh") or ""
         if include and name not in include:
             continue
@@ -175,9 +153,11 @@ def main():
     input_group.add_argument(
         "--points",
         type=Path,
-        help="Map-ready GeoJSON or simple named WGS84 point features in walk order.",
+        help="Map-ready GeoJSON or simple named WGS84 point features in index order.",
     )
-    arg.add_argument("--route", type=Path, help="Companion AMap walking route JSON.")
+    arg.add_argument(
+        "--locator", help="City map asset, e.g. wuhan or a path relative to the output config."
+    )
     arg.add_argument("--roads", type=Path, help="OSM road GeoJSON in WGS84.")
     arg.add_argument("--water", type=Path, help="OSM water polygons in WGS84.")
     arg.add_argument(
@@ -197,19 +177,20 @@ def main():
     arg.add_argument("--out", type=Path, required=True)
     args = arg.parse_args()
     cfg = {"title": args.title, "subtitle": args.subtitle, "data": "map.geojson", "north": args.north}
+    if args.locator:
+        cfg["locator"] = args.locator
     if args.scale:
         cfg["scale"] = args.scale
     if args.amap:
-        features = amap_features(read(args.amap), read(args.route) if args.route else None)
-        cfg["source_note"] = "点位与步行规划取自高德地图。"
+        features = amap_features(read(args.amap))
+        cfg["source_note"] = "点位取自高德地图。"
     else:
-        if args.route:
-            arg.error("--route is the companion file to --amap. Put GeoJSON walking lines in --points.")
         raw = read(args.points)
-        features = raw["features"]
+        features = [f for f in raw["features"] if f["properties"].get("kind") != "walking"]
         index = 0
         for f in features:
             p = f["properties"]
+            p.pop("endpoint", None)
             if f["geometry"]["type"] == "Point":
                 p.setdefault("kind", "landmark")
                 if p["kind"] == "landmark":

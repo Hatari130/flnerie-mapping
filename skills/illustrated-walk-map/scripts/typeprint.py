@@ -11,7 +11,12 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-FONTS = Path(os.getenv("WUCHANG_FONTS", "C:/Windows/Fonts"))
+FONTS = Path(
+    os.getenv("MAP_FONTS")
+    or os.getenv("WUCHANG_FONTS")
+    or os.getenv("HANKOU_FONTS")
+    or "C:/Windows/Fonts"
+)
 
 
 def for_pdf(glyphs, tmp):
@@ -31,13 +36,13 @@ def for_pdf(glyphs, tmp):
             sub.populate(text=glyphs)
             sub.subset(font)
             instantiateVariableFont(font, {"wght": target}, inplace=True)
-            fam = "Wuchang Sheet " + str(target)
+            fam = "Map Sheet " + str(target)
             for tag, value in [
                 (1, fam),
                 (2, "Regular"),
                 (3, fam),
                 (4, fam),
-                (6, "WuchangSheet-" + str(target)),
+                (6, "MapSheet-" + str(target)),
                 (16, fam),
                 (17, "Regular"),
             ]:
@@ -45,13 +50,13 @@ def for_pdf(glyphs, tmp):
             font.save(str(fn))
         data = base64.b64encode(fn.read_bytes()).decode()
         css.append(
-            "@font-face{font-family:WuchangSheet;src:url(data:font/ttf;base64,"
+            "@font-face{font-family:MapSheet;src:url(data:font/ttf;base64,"
             + data
             + ') format("truetype");font-style:normal;font-weight:'
             + str(target)
             + ";}"
         )
-    css.append('svg text[font-family*="Noto"]{font-family:WuchangSheet,"Noto Sans SC",sans-serif}')
+    css.append('svg text[font-family*="Noto"]{font-family:MapSheet,"Noto Sans SC",sans-serif}')
     return "".join(css)
 
 

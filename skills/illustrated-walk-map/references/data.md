@@ -1,81 +1,74 @@
-# 从数据到印刷图
+# 街区数据与出图
 
-所有脚本相对本技能目录执行。使用 Python 3.10 以上版本。配置里的文件名相对配置文件，命令行路径相对当前工作目录。示例中的 `my-walk` 是独立工作目录。
+命令相对技能目录。Python 3.10 以上，运行 `python -m pip install -r requirements.txt`。已有 Edge 或 Chromium 即可出印刷稿，必要时运行 `python -m playwright install chromium`。默认 SVG 阶段不启动浏览器。打印模板在内存中使用离线 Chromium 排印，不写网页文件。
 
-## 安装和离线示例
+## 选择入口
 
-```bash
-python -m pip install -r requirements.txt
-python -m playwright install chromium
-python -X utf8 scripts/draw.py --demo --out my-walk/proof --print
-python -X utf8 scripts/draw.py --demo-wuchang --out my-walk/wuchang --print
-```
+已经有地图配置时直达最后一步。项目目录独立于技能，数据文件名相对 `map.json`，命令行输入路径相对当前目录。换街区使用新的数据目录，避免将上期商户、手写字、街道或角度带入下一张。
 
-已安装 Edge 的 Windows 可跳过 Chromium 安装。中文印刷需要本地中文字体，如 Noto Sans CJK SC 或微软雅黑。只要 SVG、HTML、GeoJSON 和校验报告时省略 `--print`，无需浏览器。纯点线只依赖 pyproj，水域和裁切 OSM 数据还使用 Shapely。
+### 跨城市选源
 
-## 先选步行范围
+新街区只创建自己的 `map.json`、`map.geojson` 与地方素材。非中国大陆地区用当地权威点位或核准的 OSM Point，以 WGS84 为准，直接进入 `--points`。`--bbox` 可独立获取 OSM 道路，不需要高德配置。使用 [通用建筑与本地 SVG](components.md) 和所在城市的区位底图。用 `--locator` 指定当地文件，缺少可靠底图时省略。地理位置、地标名称和署名随项目变化。
 
-A4 整页横向在 1∶3,000 时约 630 米，在 1∶12,000 时约 2.52 公里。先围绕一组相邻的街巷选点。分母大于 15,000 时脚本给出范围提醒与候选分组，按地标间最大直线距离约 1.8 公里初分。街巷连通性需要另查。这个提醒属于图面设计建议，手动指定的比例仍可导出。
+### 采集缺少的数据
 
-## 1. 准备数据
-
-### 有高德搜索结果和路线文件
-
-优先使用用户项目里已有的高德 Web 服务导出。可读取同仓库 `skills/risograph-walk-map/scripts/resolve_amap_route.py` 写出的两份 JSON。准备脚本离线工作，地标和路线分别从文件读取。按步行段的首尾名重排地标，核对同名地点、地铁站与入口。如果路线缺失，省略 `--route`，按点位顺序排列。
+[collect.py](../scripts/collect.py) 可单独查高德候选点、指定 ID 的入口或 OSM 地物。高德凭证从 `AMAP_KEY` 或 `MAP_CONFIG` 指向的本地 JSON 的 `amap.api_key` 读取。不要把凭证放进聊天、脚本、输出、Git 或日志。已有本地文件时优先复用。样例中的边界依次为西、南、东、北，采用 WGS84。
 
 ```bash
-python -X utf8 scripts/prepare.py --title "沿江漫游" --subtitle "RIVERSIDE WALK" --amap pois.json --route legs.json --roads roads.geojson --water water_poly.geojson --out my-walk
+python -X utf8 scripts/collect.py --city 420100 --query "山海关路" --query "郝梦龄路" --bbox 114.2963 30.6001 114.3132 30.6130 --out district/raw
+python -X utf8 scripts/collect.py --poi-id B0FFG8NYWU --out district/details
 ```
 
-- 点位 JSON 含 `pois` 和可选的 `metros`。每个点用 `input_name` 标识，支持 `resolved_name`、`needs_review`。高德原始 `lng_gcj02` 与 `lat_gcj02` 做迭代转换。只有 `lng_wgs84` 与 `lat_wgs84` 时直接使用。
-- 路线 JSON 的 `legs` 每段需有 `from`、`to`、`coords_wgs84` 或 `coords_gcj02`。折线按经度、纬度排列。有完整 `distance_m` 才显示规划里程。WGS84 路线不会再做偏移转换。
-- 可选 `--roads` 和 `--water` 接受本地 WGS84 GeoJSON。路网默认选择主要道路。重复使用 `--street 江汉路 --street 同兴里` 可指定全部保留的路名，包括特定支巷。用 `--water-name` 筛选水体。若无名步道连接街巷，按原始 ID 追加 `--way way/123`，可重复。脚本会保留共节点的短连接段，裁边时优先留出交点。指定白名单后，检查是否漏掉主干道或同名路段。
-- 可用 `--north 25 --scale 16000` 覆盖默认方向与比例。脚本先裁切街道与水体，再建议街名字位。若大幅修改角度、比例或中心，用原始图层和新输出目录重新裁切。
-
-### 有自选点位
+可离线处理高德原始 POI 响应、按检索词保存的结果或按 ID 保存的详情，以及 Overpass `out body geom` 的数据。
 
 ```bash
-python -X utf8 scripts/prepare.py --title "街区散步" --points places.geojson --roads roads.geojson --out my-walk
+python -X utf8 scripts/collect.py --amap-file local/places.json --overpass-file local/area.json --out district/raw
 ```
 
-简单点集使用 `properties.name` 或 `name_zh`，按文件顺序编号。只把需要制图的公共字段放进工作文件。地理坐标需为 WGS84 经度在前。高德原始坐标请走上面的转换入口。
+- `candidates.geojson` 保留候选地点原名、地址和 ID。地点中心与可选的 `entrance_wgs84` 分开。按名称、分店、地址、真实街角筛选后另存 `reviewed.geojson`。需要标入口时将核准入口坐标写入 Point。确认后再清除 `source_review_flag`，地铁设为 `kind=metro`。不把整批候选自动当成图上商户。
+- `roads.geojson` 保留道路原始顶点和 OSM ID。`context.geojson` 含采集到的站口、建筑、轨道、绿地和闭合水面，供比对。大型河湖的多边形关系另取完整水面 GeoJSON。联网请求只在显式给出检索条件或边界时进行。
+- 保留地点和街角的核对依据。咖啡杯、花束等纯装饰不能代替商户记录。
 
-### 已有适合制图的 GeoJSON
+### 整理真实点位和路网
 
-可以直接写 `my-walk/map.json` 和对应的 `my-walk/map.geojson`。见 [汉口配置](../assets/hankou.json) 和 [汉口数据](../assets/hankou.geojson)。配置示例使用汉口数据里的路名与装饰名，替换为当地对象。
+```bash
+python -X utf8 scripts/prepare.py --points district/reviewed.geojson --roads district/raw/roads.geojson --title "街区漫游" --locator wuhan --street "郝梦龄路" --street "山海关路" --street "长春街" --street "胜利街" --out district/map
+```
+
+也可用 `--amap local/places.json` 替代 `--points`。此处高德项目格式为 `pois` 和可选 `metros` 两个数组，元素含 `input_name` 及 `lng_gcj02`、`lat_gcj02` 或 `lng_wgs84`、`lat_wgs84`。输入次序用于索引。高德坐标只转换一次。
+
+[prepare.py](../scripts/prepare.py) 创建 `map.json` 与 `map.geojson`，再次微调直接编辑这两个文件。用 `--north` 控制真北角度，`--scale` 给比例尺分母。`--street` 按原名可重复指定，优先补齐街区小路。`--way way/123` 保留无名连接。`--water` 读取水面，`--water-name` 指定名称。[network.py](../scripts/network.py) 从原始路网选择真实连接段、裁切和简化，避免连接彼此仅靠近的路口。路名自动排布是起稿，密集街区对照原图再调整。
+
+## 直接使用地图配置
 
 ```json
 {
-  "title": "街区散步",
-  "subtitle": "A WALK BY THE RIVER",
+  "title": "街区漫游",
+  "subtitle": "WUHAN",
   "data": "map.geojson",
-  "north": 0,
-  "legend": [["subway", "地铁站", "Metro station"]]
+  "locator": "wuhan",
+  "north": -40,
+  "scale": 4000
 }
 ```
 
-已核实的地铁起终点可配置 `endpoint`。武汉中心城区可用 `"locator": "wuhan"`，其他城市用自己的区位数据。配置和示例见[区位图与出入口](locator.md)。
-
-GeoJSON 根对象为 `FeatureCollection`。每个要素的 `properties.kind` 决定用途。
+`center` 可指定 WGS84 经纬度。不指定时按点位范围取景。异地使用自己的[区位图](locator.md)。GeoJSON 根对象为 `FeatureCollection`，`properties.kind` 决定用途。
 
 | kind | geometry | 属性 |
 | --- | --- | --- |
 | landmark | Point | `name`、连续整数 `stop_no`，可选 `name_en`、`icon`、`sign`、`caption`、`art` |
-| metro | Point | `name`、可选 `name_en`，默认显示站名，`caption: false` 可关闭 |
-| walking | LineString | 每对相邻地标一段，`from_no`、`to_no`、规划里程 `distance_m` |
-| street | LineString 或 MultiLineString | `name` 和线宽 `width`，建议 8–25 个图面单位 |
-| water | Polygon 或 MultiPolygon | 闭合水面，可带内环。大多数城市优先用此类型 |
-| shore | LineString | 汉口示例用的特殊岸线。投影后需从左边缘到右边缘，水体向下延伸，底边为版面裁边 |
+| metro | Point | `name`、可选 `name_en`，`caption` 可关闭站名 |
+| street | LineString 或 MultiLineString | `name`、线宽 `width` |
+| water | Polygon 或 MultiPolygon | 闭合水面，可有内环 |
+| shore | LineString | 横跨图面、向下延伸的岸线，仅适用于汉口样例那样的取景 |
 
-桥梁中心点可设 `"feature_type": "bridge"`，河上的桥点不会按普通地标落水报错。请先核对真实桥梁几何。在 `source` 保留来源。OSM 使用 `© OpenStreetMap contributors`，触发底部署名。用 `attribution` 标注其他来源。`source_note` 保留在 SVG 说明中。如需额外的纸面脚注，可显式设置 `print_note`。坐标转换推算结果与实际测量应分开表述。
+`feature_type` 设为 `bridge` 之前先核对桥梁。`source` 记录来源，OSM 使用 `© OpenStreetMap contributors` 触发署名。`attribution` 可注明其他来源，`source_note` 用于 SVG 说明。
 
-## 2. 绘图和校样
+## 快速校样和印刷
 
 ```bash
-python -X utf8 scripts/draw.py --config my-walk/map.json --out my-walk/proof --print
+python -X utf8 scripts/draw.py --config district/map/map.json --out district/proof
+python -X utf8 scripts/draw.py --config district/map/map.json --out district/proof --print
 ```
 
-- `walk.svg` 是分层矢量图，文字可编辑。`walk.html` 可离线打开，点标题切换路线、点选编号与索引、按 Esc 复位。纸面显示路线时增加 `--show-route`。
-- `walk.geojson` 保留点、地铁和路线，含源名称及复核标志。`qa.json` 报告方位、图示标尺、27 组距离检查、地标和路线端点间距、图面警告与打印结果。
-- 印刷模式另有 `walk_A4.pdf`、`walk.png`（2480 × 3508，300 DPI）和 `preview.png`。使用实际大小打印，缩放后按图示标尺量距。
-- 本地椭球方位等距投影适合街区尺度。若远离图心造成比例变化超出容差，分成多张。单张图最多 18 个地标，加区位图或独立图例时最多 12 个。
+首条仅写 `walk.svg` 和内部 `qa.json`。定稿加 `--print`，生成 `walk.png`（2480 × 3508，300 DPI）、`preview.png` 和 `walk_A4.pdf`。交付时用地图名命名。只修改地点文字、插画或版面时重复运行 `draw.py` 即可。地图若使用字体替代，务必检查中英文字宽和招牌。

@@ -44,7 +44,9 @@ def unpack(data):
             if not p.get("name"):
                 raise ValueError("Give each point a name.")
             points.append(dict(p, ll=lonlat(coords)))
-        elif k in ("street", "walking", "shore") and t in ("LineString", "MultiLineString"):
+        elif k == "walking":
+            continue  # Old GeoJSON can contain unrelated linework.
+        elif k in ("street", "shore") and t in ("LineString", "MultiLineString"):
             if k != "street" and t != "LineString":
                 raise ValueError(f"Use one LineString per {k} feature.")
             for line in [coords] if t == "LineString" else coords:
@@ -143,7 +145,7 @@ class Projection:
 
 
 def district_groups(stops, diameter=1800):
-    """Propose compact groups by straight-line extent. Do not invent new walking legs."""
+    """Propose compact groups by straight-line extent. Keep all verified pin coordinates."""
     remaining = list(stops)
     result = []
     while remaining:
@@ -158,17 +160,16 @@ def district_groups(stops, diameter=1800):
 
 def project(cfg, data):
     stops, stations, lines, water = unpack(data)
-    walk = [p for p in lines if p["kind"] == "walking"]
-    focus = [p["ll"] for p in stops + stations] + [q for p in walk for q in p["ll"]]
+    focus = [p["ll"] for p in stops + stations]
     page = Projection(cfg, focus)
     qa = page.check()
-    qa.update(warnings=[], points=[], route_end_offsets_m=[])
+    qa.update(warnings=[], points=[])
     qa["sheet_width_m"] = round(210 * page.scale / 1000, 1)
     if page.scale > 15000:
         qa["suggested_districts"] = district_groups(stops)
         qa["scope_note"] = (
             f"整页宽约 {qa['sheet_width_m']:g} 米。建议改为一个连续步行街区，检查远处的地铁站、"
-            f"折返路线与同名地点。可按这些编号分区复核 {qa['suggested_districts']}。"
+            f"范围与同名地点。可按这些编号分区复核 {qa['suggested_districts']}。"
         )
         qa["warnings"].append(qa["scope_note"])
     for p in stops + stations:
@@ -198,42 +199,4 @@ def project(cfg, data):
                 qa["warnings"].append(
                     p["name"] + " · marker falls inside water. Check centroid, landing and access."
                 )
-    # Optional start/finish metro exits are part of the itinerary, but not numbered attractions.
-    itinerary = {p["stop_no"]: p for p in stops}
-    for station in stations:
-        role = station.get("endpoint")
-        if not role:
-            continue
-        if role not in ("start", "finish"):
-            raise ValueError("Set endpoint to start or finish on a verified metro exit.")
-        number = 0 if role == "start" else len(stops) + 1
-        if number in itinerary:
-            raise ValueError(f"More than one {role} metro exit.")
-        itinerary[number] = station
-    pairs = set()
-    for leg in walk:
-        i, j = leg["from_no"], leg["to_no"]
-        if i not in itinerary or j not in itinerary or j != i + 1 or (i, j) in pairs:
-            raise ValueError("Give each walking leg a unique consecutive from_no and to_no.")
-        pairs.add((i, j))
-        if any(not (0 <= x <= W and 148 <= y <= 1290) for x, y in leg["xy"]):
-            raise ValueError(f"Leg {i}–{j} is outside the map. Reframe to show the whole route.")
-        gaps = [
-            round(GEO.inv(*stop["ll"], *pt)[2], 1)
-            for stop, pt in ((itinerary[i], leg["ll"][0]), (itinerary[j], leg["ll"][-1]))
-        ]
-        qa["route_end_offsets_m"].append({"leg": [i, j], "metres": gaps})
-        if max(gaps) > 30:
-            qa["warnings"].append(f"Check endpoints of leg {i}–{j} ({max(gaps):g} m from marker)")
-    complete = (
-        len(walk) == len(itinerary) - 1
-        and walk
-        and all(
-            isfinite(float(p.get("distance_m") or 0)) and float(p.get("distance_m") or 0) > 0
-            for p in walk
-        )
-    )
-    qa["walking_m"] = sum(float(p["distance_m"]) for p in walk) if complete else None
-    if walk and not complete:
-        qa["warnings"].append("Incomplete walking data. Total distance omitted.")
     return page, stops, stations, lines, water, qa

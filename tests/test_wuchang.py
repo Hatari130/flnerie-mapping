@@ -1,4 +1,4 @@
-"""Portable issue 03, city context and true metro endpoints."""
+"""Static Wuhan editions, city context and historic archive checks."""
 
 import os
 import shutil
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "skills/illustrated-walk-map"
 WORK = ROOT / "works/01-walking/wuchang-tanhualin/outputs"
 sys.path.insert(0, str(KIT / "scripts"))
-from cartography import project, read
+from cartography import read
 from city_locator import load_context, render
 from draw import draw
 
@@ -62,60 +62,76 @@ class WalkTests(unittest.TestCase):
                 },
             )
             qa = read(out / "qa.json")
-            self.assertEqual((qa["stop_count"], qa["metro_count"], qa["leg_count"]), (10, 2, 11))
-            self.assertEqual(qa["checks"], read(WORK / "checks.json"))
-            self.assertEqual(qa["walking_m"], 2727)
+            self.assertEqual((qa["stop_count"], qa["metro_count"]), (10, 2))
             self.assertEqual(qa["scale"], 7000)
             self.assertAlmostEqual(qa["paper_bar_mm"], 300000 / 7000)
-            self.assertEqual(read(out / "walk.geojson"), read(WORK / "walk.geojson"))
+            self.assertEqual({f.name for f in out.iterdir()}, {"walk.svg", "qa.json"})
             src = (out / "walk.svg").read_text(encoding="utf8")
             ref = (WORK / "tanhualin.svg").read_text(encoding="utf8")
-            published = context_checks(self, ref)
-            self.assertEqual(context_checks(self, src), published)
-            self.assertEqual(published, qa["locator"]["center_wgs84"])
-            for svg in (src, ref):
-                tree = ET.fromstring(svg)
-                self.assertFalse(tree.findall(".//{*}image"))
-                self.assertEqual(len(tree.findall('.//*[@class="pin"]')), 12)
-                self.assertEqual(len(tree.findall('.//*[@class="index"]')), 10)
-                self.assertEqual(len(tree.findall(".//*[@data-leg]")), 11)
-                self.assertEqual(len(tree.findall('.//*[@class="exit-key"]')), 2)
-                self.assertEqual(tree.find('.//*[@id="walk"]').get("style"), "display:none")
-                self.assertEqual(tree.find('.//*[@id="key-routed"]').get("style"), "display:none")
-                self.assertEqual(len(tree.findall('.//*[@id="title-zh"]//{*}path')), 7)
-                keys = tree.find('.//*[@id="map-key"]')
-                self.assertFalse(keys.findall(".//{*}use"))
-                self.assertFalse(
-                    any(
-                        label in "".join(keys.itertext())
-                        for label in ("咖啡", "主街", "支路", "豆皮")
-                    )
-                )
-            self.assertIn(src, (out / "walk.html").read_text(encoding="utf8"))
+            self.assertEqual(context_checks(self, src), qa["locator"]["center_wgs84"])
+            tree = ET.fromstring(src)
+            self.assertEqual(len(tree.findall('.//*[@id="title-zh"]//{*}path')), 7)
+            old = ET.fromstring(ref)
+            for pin in old.findall('.//*[@class="pin"]'):
+                found = tree.find(f'.//*[@id="{pin.get("id")}"]')
+                for attr in ("data-x", "data-y", "data-lon", "data-lat"):
+                    self.assertEqual(pin.get(attr), found.get(attr))
+            self.check_static(src, qa)
 
-    def test_metro_legs_are_part_of_total_not_numbering(self):
+    def check_static(self, svg, qa):
+        tree = ET.fromstring(svg)
+        self.assertFalse(tree.findall(".//{*}image"))
+        self.assertEqual(len(tree.findall('.//*[@class="pin"]')), 12)
+        self.assertEqual(len(tree.findall('.//*[@class="index"]')), 10)
+        self.assertFalse(tree.findall(".//*[@data-leg]"))
+        self.assertIsNone(tree.find('.//*[@id="walk"]'))
+        self.assertIsNone(tree.find('.//*[@id="key-routed"]'))
+        self.assertNotIn("walking_m", qa)
+        self.assertNotIn(" km", svg)
+        key = "".join(tree.find('.//*[@id="map-key"]').itertext())
+        self.assertFalse(
+            any(s in key for s in ("咖啡", "主街", "支路", "豆皮", "Start", "Finish", "步行"))
+        )
+        pins = [p["coordinates"] for p in qa["points"] if p["kind"] == "landmark"]
+        self.assertEqual(
+            context_checks(self, svg), render(load_context("wuhan"), pins)[1]["center_wgs84"]
+        )
+
+    def test_shanhaiguan_and_wuchang_are_independent(self):
+        from plate import build_edition
+
+        with TemporaryDirectory() as tmp:
+            for k in ("wuchang", "shanhaiguan", "wuchang"):
+                dest = Path(tmp) / k
+                qa = build_edition(k, dest)
+                svg = (dest / "walk.svg").read_text(encoding="utf8")
+                self.check_static(svg, qa)
+                self.assertIn("毛氏汽水包" if k == "shanhaiguan" else "崇真堂", svg)
+                self.assertNotIn("毛氏汽水包" if k == "wuchang" else "崇真堂", svg)
+                self.assertNotIn("{{sign}}", svg)
+                self.assertEqual(qa["metro_count"], 1 if k == "shanhaiguan" else 2)
+                self.assertFalse(qa["warnings"])
+
+    def test_metro_does_not_shift_locator_or_numbering(self):
         data = read(WORK / "walk.geojson")
-        cfg = {
-            "north": -28,
-            "center": [114.3038, 30.55245],
-            "center_y": 604,
-            "scale": 7000,
-            "title": "武昌测试",
-            "locator": "wuhan",
-        }
+        cfg = dict(
+            north=-28,
+            center=[114.3038, 30.55245],
+            center_y=604,
+            scale=7000,
+            title="武昌测试",
+            locator="wuhan",
+        )
         svg, qa = draw(cfg, data)
-        self.assertEqual(qa["walking_m"], 2727)
+        self.assertNotIn("walking_m", qa)
         self.assertEqual(qa["stop_count"], 10)
-        self.assertEqual(context_checks(self, svg), [114.3035128, 30.5525691])
-        self.assertIn('id="key-start"', svg)
-        self.assertIn('id="key-finish"', svg)
-        self.assertIn('id="key-routed" style="display:none"', svg)
-        self.assertIn('id="key-routed" style="display:inline"', draw(cfg, data, True)[0])
-        data["features"].pop()
-        self.assertIsNone(project(cfg, data)[-1]["walking_m"])
-        data["features"][0]["properties"].pop("endpoint")
-        with self.assertRaises(ValueError):
-            project(cfg, data)
+        self.assertEqual(qa["metro_count"], 2)
+        self.assertIn('id="key-metro-0"', svg)
+        self.assertIn('id="key-metro-1"', svg)
+        data["features"] = [f for f in data["features"] if f["properties"]["kind"] == "landmark"]
+        simple, qa = draw(cfg, data)
+        self.assertEqual(context_checks(self, svg), context_checks(self, simple))
+        self.assertNotIn("key-metro-", simple)
 
     def test_marker_tracks_walk_and_north_is_independent(self):
         cfg = read(KIT / "assets/hankou.json")

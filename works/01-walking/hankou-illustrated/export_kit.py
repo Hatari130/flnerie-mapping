@@ -173,7 +173,8 @@ def dataset():
             "geometry": {"type": "LineString", "coordinates": [ll(*pt) for pt in data["bank"]]},
         }
     )
-    geo["name"] = "汉口漫游 · 高德地标与路线 · © OpenStreetMap contributors"
+    geo["features"] = [f for f in geo["features"] if f["properties"].get("kind") != "walking"]
+    geo["name"] = "汉口漫游 · 高德地标 · © OpenStreetMap contributors"
     save("hankou.geojson", geo, indent=None)
     cfg = {
         "title": "汉口漫游",
@@ -184,8 +185,8 @@ def dataset():
         "north": data["meta"]["north"],
         "scale": data["meta"]["scale"],
         "artwork": "hankou",
-        "credits": "点位与路线取自高德地图    ·    以编号圆心定位，插画不按比例绘制",
-        "legend": [[f.__name__, zh, en] for f, zh, en in pocket.KEY],
+        "source_note": "点位取自高德地图。",
+        "locator": "wuhan",
         "street_labels": [
             ["京汉大道", 487, 302, 16, 4.5],
             ["中山大道", 269, 591, 16.9, 4.5],
