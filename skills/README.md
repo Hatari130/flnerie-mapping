@@ -26,6 +26,8 @@
 
 > 用 `$risograph-walk-map` 绘制沿江老街的双色孔版地图，用实色街廓和网点绿地表现沿街空间，把每一站的观察笔记排到图上方。
 
+也可以[下载仓库 ZIP](https://github.com/Hatari130/flnerie-mapping/archive/refs/heads/main.zip)，解压后从 `skills/` 取出所需的完整技能目录。内置的两个插画样例均可离线重绘。
+
 使用整座仓库时，根目录的 [flnerie-mapping](../SKILL.md) 根据任务选择工作流程。只浏览和打印作品无需安装任何技能。
 
 ## 从仓库试跑

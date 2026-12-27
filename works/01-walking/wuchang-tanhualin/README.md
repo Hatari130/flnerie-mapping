@@ -12,6 +12,8 @@
 
 [逐站走法与核对记录](guide.md)　·　[武汉区位图](outputs/locator.svg)　·　[点位和路线 GeoJSON](outputs/walk.geojson)　·　[步行 GPX](outputs/walk.gpx)
 
+也可[打包下载全部作品和制图技能](https://github.com/Hatari130/flnerie-mapping/archive/refs/heads/main.zip)。解压后打开 `works/01-walking/wuchang-tanhualin/outputs/tanhualin.html` 即可离线看图。
+
 ## 读这张图
 
 - **位置**　左下角的小图上北下南。两江交汇处往东南，长江东岸的红点就是这次步行的街区。主图为顺着街巷展开，真北在正上方偏左 28°。
